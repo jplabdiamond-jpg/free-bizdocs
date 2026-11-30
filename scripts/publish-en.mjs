@@ -18,7 +18,7 @@ const STATE = 'blog/publish-state-en.json';
 const RESULT = 'publish-result-en.json';
 
 const FORCE = (process.env.PUBLISH_MODE || '').trim() === 'force';
-const MAX_PER_DAY = 3;
+const MAX_PER_DAY = 1;
 const MIN_GAP_SEC = 2 * 3600;
 
 const nowEpoch = Math.floor(Date.now() / 1000);
