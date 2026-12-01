@@ -71,11 +71,35 @@ def render(a):
         card_bits.append(f"pill={a['pill']}")
     card = "<!--CARD " + " | ".join(card_bits) + "-->"
 
-    # sections
+    # sections (with ids for in-page anchors)
     sec_html = []
-    for s in a["sections"]:
-        sec_html.append(f'\n<h2>{esc(s["h2"])}</h2>\n{s["html"].strip()}')
+    for i, s in enumerate(a["sections"]):
+        sec_html.append(f'\n<h2 id="s{i}">{esc(s["h2"])}</h2>\n{s["html"].strip()}')
     sections = "\n".join(sec_html)
+
+    # optional key-points box (when the article provides one) — structural variety + UX
+    keypoints = ""
+    if a.get("keypoints"):
+        kp = "".join(f"<li>{esc(x)}</li>" for x in a["keypoints"])
+        keypoints = (
+            '<aside class="kp" style="border:1px solid var(--ac-s,#dbe7fb);background:#f6f9ff;'
+            'border-radius:12px;padding:16px 18px;margin:0 0 22px">'
+            '<p style="font-weight:800;margin:0 0 8px;color:#1766e6">この記事のポイント</p>'
+            f'<ul style="margin:0;padding-left:1.2em;line-height:1.8">{kp}</ul></aside>'
+        )
+
+    # table of contents (helps mobile navigation on multi-section how-tos)
+    toc = ""
+    if len(a["sections"]) >= 4:
+        items = "".join(
+            f'<li><a href="#s{i}">{esc(s["h2"])}</a></li>' for i, s in enumerate(a["sections"])
+        )
+        toc = (
+            '<nav class="toc" aria-label="目次" style="border:1px solid #e6ecf3;border-radius:12px;'
+            'padding:14px 18px;margin:0 0 24px;background:#fbfdff">'
+            '<p style="font-weight:800;margin:0 0 8px;color:#48607a;font-size:14px">目次</p>'
+            f'<ol style="margin:0;padding-left:1.3em;line-height:1.9;color:#2b3a4b">{items}</ol></nav>'
+        )
 
     # FAQ
     faq_ld = ",".join(
@@ -126,6 +150,7 @@ def render(a):
 <figure class="eyecatch"><img src="/blog/img/{slug}.webp" alt="{esc(full)}" width="1200" height="675" loading="eager"></figure>
 <p class="meta">更新日：__PUBDATE_JP__ ・ <a href="/about">Free BizDoc 編集部</a>（<a href="/about">編集方針</a>）</p>
 <p class="lead">{lead}</p>
+{keypoints}{toc}
 {sections}
 
 <h2>無料ツールで作成</h2>

@@ -94,9 +94,32 @@ def render(a):
             f"| c1={c1} | c2={c2}-->")
 
     sec_html = []
-    for s in a["sections"]:
-        sec_html.append(f'\n<h2>{esc(s["h2"])}</h2>\n{s["html"].strip()}')
+    for i, s in enumerate(a["sections"]):
+        sec_html.append(f'\n<h2 id="s{i}">{esc(s["h2"])}</h2>\n{s["html"].strip()}')
     sections = "\n".join(sec_html)
+
+    # optional key-points box (when the article provides one)
+    keypoints = ""
+    if a.get("keypoints"):
+        kp = "".join(f"<li>{esc(x)}</li>" for x in a["keypoints"])
+        keypoints = (
+            '<aside class="kp" style="border:1px solid #dbe7fb;background:#f6f9ff;border-radius:12px;'
+            'padding:16px 18px;margin:0 0 22px"><p style="font-weight:800;margin:0 0 8px;color:#1766e6">'
+            f'Key points</p><ul style="margin:0;padding-left:1.2em;line-height:1.75">{kp}</ul></aside>'
+        )
+
+    # table of contents (helps mobile navigation on multi-section guides)
+    toc = ""
+    if len(a["sections"]) >= 4:
+        items = "".join(
+            f'<li><a href="#s{i}">{esc(s["h2"])}</a></li>' for i, s in enumerate(a["sections"])
+        )
+        toc = (
+            '<nav class="toc" aria-label="Contents" style="border:1px solid #e6ecf3;border-radius:12px;'
+            'padding:14px 18px;margin:0 0 24px;background:#fbfdff"><p style="font-weight:800;margin:0 0 8px;'
+            'color:#5a6b80;font-size:13px">Contents</p>'
+            f'<ol style="margin:0;padding-left:1.3em;line-height:1.9;color:var(--ink)">{items}</ol></nav>'
+        )
 
     faq_ld = ", ".join(
         '{"@type": "Question", "name": "%s", "acceptedAnswer": {"@type": "Answer", "text": "%s"}}'
@@ -147,6 +170,7 @@ def render(a):
 <section class="bhero"><div class="in"><img class="bhero-img" src="/en/blog/og/{slug}.jpg" alt="" width="1200" height="630" fetchpriority="high"><h1 class="sr-only">{esc(title)}</h1><div class="meta"><span class="cat">{esc(cat)}</span> &middot; <a href="/en/about" style="color:inherit">Free BizDoc Editorial Team</a> &middot; __PUBDATE_EN__</div></div></section>
 <article class="ablog">
 <p class="lead">{lead}</p>
+{keypoints}{toc}
 {sections}
 <p><a href="{cta_href}">{esc(cta_label)}</a></p>
 </article>
