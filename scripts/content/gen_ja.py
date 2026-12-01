@@ -114,7 +114,7 @@ def render(a):
 <meta property="og:image:height" content="1440">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{img}">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{jsonld_str(full)}","description":"{jsonld_str(carddesc)}","image":"{img}","author":{{"@type":"Organization","name":"Free BizDoc"}},"publisher":{{"@type":"Organization","name":"Free BizDoc"}},"datePublished":"__PUBDATE__","dateModified":"__PUBDATE__","mainEntityOfPage":"{url}"}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{jsonld_str(full)}","description":"{jsonld_str(carddesc)}","image":"{img}","author":{{"@type":"Organization","name":"Free BizDoc 編集部","url":"https://free-bizdocs.com/about"}},"publisher":{{"@type":"Organization","name":"Free BizDoc","url":"https://free-bizdocs.com/","logo":{{"@type":"ImageObject","url":"https://free-bizdocs.com/logo.png","width":471,"height":90}}}},"datePublished":"__PUBDATE__","dateModified":"__PUBDATE__","mainEntityOfPage":"{url}"}}</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"ホーム","item":"https://free-bizdocs.com/"}},{{"@type":"ListItem","position":2,"name":"お役立ち","item":"https://free-bizdocs.com/blog"}},{{"@type":"ListItem","position":3,"name":"{jsonld_str(bc_label)}","item":"{url}"}}]}}</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{faq_ld}]}}</script>
 </head>
@@ -124,7 +124,7 @@ def render(a):
 <article class="art">
 <h1>{esc(full)}</h1>
 <figure class="eyecatch"><img src="/blog/img/{slug}.webp" alt="{esc(full)}" width="1200" height="675" loading="eager"></figure>
-<p class="meta">更新日：__PUBDATE_JP__ ・ Free BizDoc 編集部</p>
+<p class="meta">更新日：__PUBDATE_JP__ ・ <a href="/about">Free BizDoc 編集部</a>（<a href="/about">編集方針</a>）</p>
 <p class="lead">{lead}</p>
 {sections}
 

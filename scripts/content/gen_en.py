@@ -136,7 +136,7 @@ def render(a):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{img}">
 <link rel="stylesheet" href="/suite.css?v=20261017d">
-<script type="application/ld+json">{{"@context": "https://schema.org", "@type": "Article", "headline": "{jl(ogtitle)}", "description": "{jl(desc)}", "datePublished": "__PUBDATE__", "dateModified": "__PUBDATE__", "author": {{"@type": "Organization", "name": "Free BizDoc"}}, "publisher": {{"@type": "Organization", "name": "Free BizDoc", "logo": {{"@type": "ImageObject", "url": "https://free-bizdocs.com/logo.png"}}}}, "mainEntityOfPage": "{url}", "inLanguage": "en"}}</script>
+<script type="application/ld+json">{{"@context": "https://schema.org", "@type": "Article", "headline": "{jl(ogtitle)}", "description": "{jl(desc)}", "datePublished": "__PUBDATE__", "dateModified": "__PUBDATE__", "author": {{"@type": "Organization", "name": "Free BizDoc Editorial Team", "url": "https://free-bizdocs.com/en/about"}}, "publisher": {{"@type": "Organization", "name": "Free BizDoc", "url": "https://free-bizdocs.com/en/", "logo": {{"@type": "ImageObject", "url": "https://free-bizdocs.com/logo.png", "width": 471, "height": 90}}}}, "mainEntityOfPage": "{url}", "inLanguage": "en"}}</script>
 <script type="application/ld+json">{{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://free-bizdocs.com/en/"}}, {{"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://free-bizdocs.com/en/blog"}}, {{"@type": "ListItem", "position": 3, "name": "{jl(ogtitle)}", "item": "{url}"}}]}}</script>
 <script type="application/ld+json">{{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{faq_ld}]}}</script>
 {STYLE}
@@ -144,7 +144,7 @@ def render(a):
 <body>
 {HEADER}
 <nav class="crumb"><a href="/en/">Home</a> &rsaquo; <a href="/en/blog">Blog</a> &rsaquo; {esc(ogtitle)}</nav>
-<section class="bhero"><div class="in"><img class="bhero-img" src="/en/blog/og/{slug}.jpg" alt="" width="1200" height="630" fetchpriority="high"><h1 class="sr-only">{esc(title)}</h1><div class="meta"><span class="cat">{esc(cat)}</span> &middot; Free BizDoc &middot; __PUBDATE_EN__</div></div></section>
+<section class="bhero"><div class="in"><img class="bhero-img" src="/en/blog/og/{slug}.jpg" alt="" width="1200" height="630" fetchpriority="high"><h1 class="sr-only">{esc(title)}</h1><div class="meta"><span class="cat">{esc(cat)}</span> &middot; <a href="/en/about" style="color:inherit">Free BizDoc Editorial Team</a> &middot; __PUBDATE_EN__</div></div></section>
 <article class="ablog">
 <p class="lead">{lead}</p>
 {sections}
