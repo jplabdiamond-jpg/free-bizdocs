@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>消費税 計算ツール（税込⇄税抜・10%／8%）｜無料・登録不要 - ビジネス計算ツール by Free BizDoc</title>
+<meta name="description" content="税抜から税込、税込から税抜を一瞬で換算。10%・8%（軽減税率）の切替、端数処理（切り捨て・四捨五入・切り上げ）にも対応。登録不要・無料。">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://free-bizdocs.com/tools/shouhizei">
+<meta property="og:type" content="website"><meta property="og:url" content="https://free-bizdocs.com/tools/shouhizei"><meta property="og:title" content="消費税 計算ツール（税込⇄税抜・10%／8%）｜無料・登録不要 - ビジネス計算ツール by Free BizDoc"><meta property="og:description" content="税抜から税込、税込から税抜を一瞬で換算。10%・8%（軽減税率）の切替、端数処理（切り捨て・四捨五入・切り上げ）にも対応。登録不要・無料。"><meta property="og:image" content="https://free-bizdocs.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16213A">
+<link rel="icon" href="https://free-bizdocs.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/calc.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "ビジネス計算ツール by Free BizDoc", "url": "https://free-bizdocs.com/tools/", "publisher": {"@type": "Organization", "name": "Free BizDoc", "url": "https://free-bizdocs.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ビジネス計算ツール", "item": "https://free-bizdocs.com/tools/"}, {"@type": "ListItem", "position": 2, "name": "消費税の計算", "item": "https://free-bizdocs.com/tools/shouhizei"}]}, {"@type": "WebApplication", "name": "消費税の計算ツール", "url": "https://free-bizdocs.com/tools/shouhizei", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "Free BizDoc", "url": "https://free-bizdocs.com/"}}]}</script>
+</head>
+<body>
+<header class="header"><div class="container">
+  <a class="wordmark" href="/tools">ビジネス計算ツール<small>by Free BizDoc</small></a>
+  <nav class="hnav" aria-label="ツール一覧"><a href="/tools/gensen">源泉徴収</a><a href="/tools/shouhizei" aria-current="page">消費税</a><a href="/tools/furikomi">振込額</a><a href="/tools/inshi">収入印紙</a><a href="/tools/shiharai">支払期日</a><a href="/tools/hiwari">日割り</a><a href="/tools/invoice-check">番号チェック</a></nav>
+</div></header>
+<main>
+<div class="container"><nav class="crumb" aria-label="パンくず"><a href="/tools">ビジネス計算ツール</a><span>/</span><span>消費税の計算</span></nav></div>
+<section class="container top"><p class="kicker">無料・登録不要・入力はブラウザ内だけ</p><h1>消費税 計算ツール（税込⇄税抜・10%／8%）</h1><p>税抜から税込、税込から税抜を一瞬で換算。10%・8%（軽減税率）の切替、端数処理（切り捨て・四捨五入・切り上げ）にも対応。登録不要・無料。</p></section>
+<section class="container"><div class="calc">
+  <div class="c-in">
+    <div class="f"><label>換算の向き</label><div class="seg" id="dir"><button data-v="ex2in" aria-pressed="true">税抜 → 税込</button><button data-v="in2ex" aria-pressed="false">税込 → 税抜（逆算）</button></div></div>
+    <div class="f"><label for="amt" id="amt-l">税抜金額</label><div class="in"><span class="u">¥</span><input id="amt" inputmode="numeric" value="10,000" autocomplete="off"></div></div>
+    <div class="row2">
+      <div class="f"><label>税率</label><div class="seg" id="rate"><button data-v="10" aria-pressed="true">10%</button><button data-v="8" aria-pressed="false">8%（軽減）</button></div></div>
+      <div class="f"><label>端数処理</label><div class="seg" id="rnd"><button data-v="floor" aria-pressed="true">切り捨て</button><button data-v="round" aria-pressed="false">四捨五入</button><button data-v="ceil" aria-pressed="false">切り上げ</button></div></div>
+    </div>
+  </div>
+  <div class="c-out">
+    <div class="bl" id="big-l">税込金額</div><div class="big" id="r-big">¥11,000</div>
+    <div class="brk">
+      <div class="r"><span class="k">税抜金額</span><span class="v" id="r-ex">¥10,000</span></div>
+      <div class="r"><span class="k">消費税額（<span id="r-rate">10%</span>）</span><span class="v" id="r-tax">¥1,000</span></div>
+      <div class="r t"><span class="k">税込金額</span><span class="v" id="r-in">¥11,000</span></div>
+    </div>
+    <p class="note">税込→税抜の逆算は「税込 ÷ 1.10（または1.08）」で求め、消費税額は差額です。インボイス制度では税率ごとの合計に対して1回だけ端数処理を行います。</p>
+    <div class="cta"><a class="btn btn-primary" id="cta" href="#" rel="noopener">この金額で請求書を作る（無料）</a><a class="btn btn-w" id="cta2" href="#" rel="noopener">領収書を作る</a></div>
+  </div>
+</div></section>
+<section class="container sec"><h2>消費税の計算方法と端数処理</h2><div class="prose">
+<p>税抜価格から税込価格を求めるときは <strong>税抜 × 1.10</strong>（軽減税率は × 1.08）、税込価格から税抜価格を逆算するときは <strong>税込 ÷ 1.10</strong>（÷ 1.08）です。消費税額だけを知りたい場合は「税込 × 10 ÷ 110」で求められます。</p>
+<table><tr><th>税抜</th><th>10%税込</th></tr><tr><td>¥1,000</td><td>¥1,100</td></tr><tr><td>¥9,800</td><td>¥10,780</td></tr><tr><td>¥12,345</td><td>¥13,579（切捨）／¥13,580（四捨五入）</td></tr><tr><td>¥100,000</td><td>¥110,000</td></tr></table>
+<p><strong>端数処理のルール</strong>：消費税額の1円未満の端数をどう扱うか（切り捨て・四捨五入・切り上げ）は法律で統一されておらず、事業者が決めてよいことになっています。ただし<strong>インボイス制度（適格請求書）では、1枚の請求書につき税率ごとに1回だけ端数処理</strong>を行うことが求められ、明細行ごとに消費税を計算して合算する方法は認められません。</p>
+<p><strong>軽減税率8%</strong>は飲食料品（酒類・外食を除く）と週2回以上発行される新聞の定期購読に適用されます。10%と8%の品目が混在する請求書では、税率ごとに区分して合計額と消費税額を記載する必要があります。Free BizDoc の請求書ツールは明細ごとに税率を選ぶだけで、税率別の集計と端数処理を自動で行います。</p>
+</div></section>
+<section class="container sec"><h2>よくある質問</h2><div class="faq"><details open><summary><span class="q">Q</span><span>税込価格から消費税額だけを出す計算式は？</span></summary><div class="a">税込金額 × 10 ÷ 110（軽減税率なら × 8 ÷ 108）です。たとえば税込11,000円なら消費税額は1,000円です。</div></details><details><summary><span class="q">Q</span><span>消費税の端数は切り捨てと四捨五入どちらが正しいですか？</span></summary><div class="a">どちらでも構いません。法律上は事業者の任意です。ただし一度決めた方法は継続して使うこと、インボイス制度では税率ごとに1回だけ端数処理をすることが求められます。</div></details><details><summary><span class="q">Q</span><span>明細ごとに消費税を計算して合計してもいいですか？</span></summary><div class="a">適格請求書（インボイス）では認められません。税率ごとの税抜合計（または税込合計）に対して1回だけ消費税を計算し、端数処理します。</div></details><details><summary><span class="q">Q</span><span>8%が適用されるのはどんなものですか？</span></summary><div class="a">酒類・外食を除く飲食料品と、定期購読契約の新聞（週2回以上発行）です。テイクアウトは8%、店内飲食は10%になります。</div></details></div></section><section class="container sec"><h2>ほかの計算ツール</h2><div class="others"><a class="oc" href="/tools/gensen"><b>源泉徴収税の計算</b><span>報酬・原稿料・デザイン料などの源泉徴収税額をその場で計算。</span><span class="go">計算する</span></a><a class="oc" href="/tools/furikomi"><b>請求額→振込額の計算</b><span>フリーランス・個人事業主向け。</span><span class="go">計算する</span></a><a class="oc" href="/tools/inshi"><b>収入印紙の金額判定</b><span>領収書や契約書に貼る収入印紙はいくら？金額を入れるだけで必要な印紙税額を判定。</span><span class="go">計算する</span></a><a class="oc" href="/tools/shiharai"><b>支払期日の計算</b><span>「月末締め翌月末払い」「20日締め翌々月10日払い」など、取引条件から請求書に書く支払期限の日付を計算。</span><span class="go">計算する</span></a><a class="oc" href="/tools/hiwari"><b>日割り計算</b><span>月額料金や家賃、保守費の日割り金額を計算。</span><span class="go">計算する</span></a></div></section>
+<section class="container bridge">
+  <div><p class="kicker">計算のあとは</p><h2>計算した金額で、そのまま請求書を作る。</h2><p>Free BizDoc なら、登録不要・無料でインボイス対応の請求書・見積書・領収書をPDFにできます。消費税・源泉徴収も自動計算、日本語フォント埋め込みで文字化けしません。</p></div>
+  <div class="acts"><a class="btn btn-primary" href="https://free-bizdocs.com/invoice">請求書を無料で作る</a><a class="btn btn-ghost" href="https://free-bizdocs.com/">作れる書類を見る</a></div>
+</section>
+</main>
+<footer class="footer"><div class="container">
+  <a class="wordmark" href="/tools" style="color:#fff">ビジネス計算ツール<small style="color:rgba(255,255,255,.5)">by Free BizDoc</small></a>
+  <div class="links"><a href="/tools/gensen">源泉徴収税の計算</a><a href="/tools/shouhizei">消費税の計算</a><a href="/tools/furikomi">請求額→振込額の計算</a><a href="/tools/inshi">収入印紙の金額判定</a><a href="/tools/shiharai">支払期日の計算</a><a href="/tools/hiwari">日割り計算</a><a href="/tools/invoice-check">インボイス番号チェッカー</a><a href="https://free-bizdocs.com/">Free BizDoc</a><a href="https://free-bizdocs.com/privacy">プライバシーポリシー</a></div>
+  <p class="dis">本ツールの計算結果は作成支援を目的とした参考値です。税率・税法は変更されることがあります。税務上の最終判断は税理士等の専門家にご確認ください。© 2026 Free BizDoc</p>
+</div></footer>
+<script src="/tools/calc.js?v=1"></script>
+<script>
+(function(){var F=window.FB;var amt=document.getElementById('amt');F.fmtNum(amt);
+function calc(){var dir=F.segVal('dir'),r=+F.segVal('rate'),m=F.segVal('rnd'),a=F.num(amt),ex,tax,inc;
+if(dir==='ex2in'){ex=a;tax=F.roundBy(a*r/100,m);inc=ex+tax;}else{inc=a;ex=F.roundBy(a*100/(100+r),m);tax=inc-ex;}
+document.getElementById('amt-l').textContent=dir==='ex2in'?'税抜金額':'税込金額';document.getElementById('big-l').textContent=dir==='ex2in'?'税込金額':'税抜金額';
+document.getElementById('r-big').textContent=F.yen(dir==='ex2in'?inc:ex);document.getElementById('r-ex').textContent=F.yen(ex);document.getElementById('r-tax').textContent=F.yen(tax);document.getElementById('r-in').textContent=F.yen(inc);document.getElementById('r-rate').textContent=r+'%';
+document.getElementById('cta').href=F.invoiceLink([['品目',1,'式',ex,r,0]],null,'shouhizei');document.getElementById('cta2').href=F.MAIN+'/receipt?utm_source=calc&utm_medium=satellite&utm_campaign=shouhizei';}
+amt.addEventListener('input',calc);F.seg('dir',calc);F.seg('rate',calc);F.seg('rnd',calc);calc();})();
+</script>
+</body>
+</html>

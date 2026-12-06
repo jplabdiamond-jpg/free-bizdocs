@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>源泉徴収税 計算ツール（10.21%／20.42%）｜無料・登録不要 - ビジネス計算ツール by Free BizDoc</title>
+<meta name="description" content="報酬・原稿料・デザイン料などの源泉徴収税額をその場で計算。100万円超の20.42%、消費税の扱い、請求書への記載額まで自動で出します。登録不要・無料。">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://free-bizdocs.com/tools/gensen">
+<meta property="og:type" content="website"><meta property="og:url" content="https://free-bizdocs.com/tools/gensen"><meta property="og:title" content="源泉徴収税 計算ツール（10.21%／20.42%）｜無料・登録不要 - ビジネス計算ツール by Free BizDoc"><meta property="og:description" content="報酬・原稿料・デザイン料などの源泉徴収税額をその場で計算。100万円超の20.42%、消費税の扱い、請求書への記載額まで自動で出します。登録不要・無料。"><meta property="og:image" content="https://free-bizdocs.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16213A">
+<link rel="icon" href="https://free-bizdocs.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/calc.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "ビジネス計算ツール by Free BizDoc", "url": "https://free-bizdocs.com/tools/", "publisher": {"@type": "Organization", "name": "Free BizDoc", "url": "https://free-bizdocs.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ビジネス計算ツール", "item": "https://free-bizdocs.com/tools/"}, {"@type": "ListItem", "position": 2, "name": "源泉徴収税の計算", "item": "https://free-bizdocs.com/tools/gensen"}]}, {"@type": "WebApplication", "name": "源泉徴収税の計算ツール", "url": "https://free-bizdocs.com/tools/gensen", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "Free BizDoc", "url": "https://free-bizdocs.com/"}}, {"@type": "FAQPage", "mainEntity": []}]}</script>
+</head>
+<body>
+<header class="header"><div class="container">
+  <a class="wordmark" href="/tools">ビジネス計算ツール<small>by Free BizDoc</small></a>
+  <nav class="hnav" aria-label="ツール一覧"><a href="/tools/gensen" aria-current="page">源泉徴収</a><a href="/tools/shouhizei">消費税</a><a href="/tools/furikomi">振込額</a><a href="/tools/inshi">収入印紙</a><a href="/tools/shiharai">支払期日</a><a href="/tools/hiwari">日割り</a><a href="/tools/invoice-check">番号チェック</a></nav>
+</div></header>
+<main>
+<div class="container"><nav class="crumb" aria-label="パンくず"><a href="/tools">ビジネス計算ツール</a><span>/</span><span>源泉徴収税の計算</span></nav></div>
+<section class="container top"><p class="kicker">無料・登録不要・入力はブラウザ内だけ</p><h1>源泉徴収税 計算ツール（10.21%／20.42%）</h1><p>報酬・原稿料・デザイン料などの源泉徴収税額をその場で計算。100万円超の20.42%、消費税の扱い、請求書への記載額まで自動で出します。登録不要・無料。</p></section>
+<section class="container"><div class="calc">
+  <div class="c-in">
+    <div class="f"><label for="amt">報酬額（税抜）</label><div class="in"><span class="u">¥</span><input id="amt" inputmode="numeric" value="200,000" autocomplete="off"></div><small>源泉徴収の対象になる報酬・料金の金額。原則として消費税を含めない本体価格で計算します。</small></div>
+    <div class="f"><label>消費税</label><div class="seg" id="tax"><button data-v="10" aria-pressed="true">10%を加算</button><button data-v="0" aria-pressed="false">加算しない</button></div></div>
+    <div class="f"><label>源泉徴収の計算対象</label><div class="seg" id="base"><button data-v="ex" aria-pressed="true">税抜額で計算（原則）</button><button data-v="in" aria-pressed="false">税込額で計算</button></div><small>請求書で消費税を区分記載していれば税抜額を対象にできます。区分していない場合は税込額が対象です。</small></div>
+  </div>
+  <div class="c-out">
+    <div class="bl">源泉徴収税額</div><div class="big" id="r-gensen">¥20,420</div>
+    <div class="brk">
+      <div class="r"><span class="k">報酬額（税抜）</span><span class="v" id="r-amt">¥200,000</span></div>
+      <div class="r"><span class="k">消費税</span><span class="v" id="r-tax">¥20,000</span></div>
+      <div class="r"><span class="k">請求額（税込）</span><span class="v" id="r-total">¥220,000</span></div>
+      <div class="r m"><span class="k">源泉徴収税 <span id="r-rate">10.21%</span></span><span class="v" id="r-gensen2">−¥20,420</span></div>
+      <div class="r t"><span class="k">差引お振込額</span><span class="v" id="r-net">¥199,580</span></div>
+    </div>
+    <p class="note">100万円を超える部分は20.42%で計算（1円未満切り捨て）。復興特別所得税を含む税率です。</p>
+    <div class="cta"><a class="btn btn-primary" id="cta" href="#" rel="noopener">この金額で請求書を作る（無料）</a></div>
+  </div>
+</div></section>
+<section class="container sec"><h2>源泉徴収税の計算方法</h2><div class="prose">
+<p>個人（フリーランス・個人事業主）に原稿料・デザイン料・講演料・弁護士や税理士の報酬などを支払うとき、支払う側は<strong>所得税と復興特別所得税を源泉徴収</strong>して国に納めます。税率は次のとおりです。</p>
+<table><tr><th>支払金額（1回）</th><th>税率・計算式</th></tr><tr><td>100万円以下の部分</td><td>支払金額 × 10.21%</td></tr><tr><td>100万円を超える部分</td><td>（支払金額 − 100万円）× 20.42% ＋ 102,100円</td></tr></table>
+<p>たとえば報酬20万円なら 200,000 × 10.21% ＝ <strong>20,420円</strong> が源泉徴収され、振込額は 179,580円（消費税を加算しない場合）です。報酬150万円なら (1,500,000 − 1,000,000) × 20.42% ＋ 102,100 ＝ <strong>204,200円</strong> になります。</p>
+<p><strong>消費税の扱い</strong>：請求書で報酬額と消費税額を明確に区分して記載していれば、税抜の報酬額だけを源泉徴収の対象にできます。区分していない場合は、消費税込みの金額全体が対象になります。本ツールでは両方を切り替えて確認できます。</p>
+<p><strong>請求書への書き方</strong>：源泉徴収の対象となる取引では、請求書に「源泉徴収税額」と「差引請求額（お振込額）」を記載しておくと、支払側の経理処理がスムーズです。Free BizDoc の請求書作成ツールは、明細ごとに源泉徴収の対象／対象外を選ぶだけで自動で計算・記載します。</p>
+</div></section>
+<section class="container sec"><h2>よくある質問</h2><div class="faq"><details open><summary><span class="q">Q</span><span>源泉徴収が必要になるのはどんな報酬ですか？</span></summary><div class="a">原稿料・講演料・デザイン料・翻訳料、弁護士・税理士・社労士などへの報酬、プロスポーツ選手やモデルの報酬、外交員報酬などが所得税法204条で定められています。一般的なシステム開発費や物品の販売代金は原則として対象外です。</div></details><details><summary><span class="q">Q</span><span>支払う相手が法人の場合も源泉徴収しますか？</span></summary><div class="a">原則として法人への支払いは源泉徴収の対象外です（馬主である法人への競馬の賞金など一部例外あり）。個人事業主・フリーランスへの支払いが主な対象です。</div></details><details><summary><span class="q">Q</span><span>源泉徴収は消費税込みの金額で計算しますか？</span></summary><div class="a">請求書で報酬額と消費税額が明確に区分されていれば、消費税抜きの報酬額を対象にして差し支えありません。区分されていない場合は税込額が対象になります。</div></details><details><summary><span class="q">Q</span><span>1円未満の端数はどうなりますか？</span></summary><div class="a">源泉徴収税額の1円未満の端数は切り捨てます。本ツールも同じ処理をしています。</div></details><details><summary><span class="q">Q</span><span>計算した金額で請求書を作れますか？</span></summary><div class="a">はい。「この金額で請求書を作る」を押すと、Free BizDoc の無料請求書作成ツールに金額と源泉徴収の設定を引き継いだ状態で開きます。登録不要でそのままPDFにできます。</div></details></div></section><section class="container sec"><h2>ほかの計算ツール</h2><div class="others"><a class="oc" href="/tools/shouhizei"><b>消費税の計算</b><span>税抜から税込、税込から税抜を一瞬で換算。</span><span class="go">計算する</span></a><a class="oc" href="/tools/furikomi"><b>請求額→振込額の計算</b><span>フリーランス・個人事業主向け。</span><span class="go">計算する</span></a><a class="oc" href="/tools/inshi"><b>収入印紙の金額判定</b><span>領収書や契約書に貼る収入印紙はいくら？金額を入れるだけで必要な印紙税額を判定。</span><span class="go">計算する</span></a><a class="oc" href="/tools/shiharai"><b>支払期日の計算</b><span>「月末締め翌月末払い」「20日締め翌々月10日払い」など、取引条件から請求書に書く支払期限の日付を計算。</span><span class="go">計算する</span></a><a class="oc" href="/tools/hiwari"><b>日割り計算</b><span>月額料金や家賃、保守費の日割り金額を計算。</span><span class="go">計算する</span></a></div></section>
+<section class="container bridge">
+  <div><p class="kicker">計算のあとは</p><h2>計算した金額で、そのまま請求書を作る。</h2><p>Free BizDoc なら、登録不要・無料でインボイス対応の請求書・見積書・領収書をPDFにできます。消費税・源泉徴収も自動計算、日本語フォント埋め込みで文字化けしません。</p></div>
+  <div class="acts"><a class="btn btn-primary" href="https://free-bizdocs.com/invoice">請求書を無料で作る</a><a class="btn btn-ghost" href="https://free-bizdocs.com/">作れる書類を見る</a></div>
+</section>
+</main>
+<footer class="footer"><div class="container">
+  <a class="wordmark" href="/tools" style="color:#fff">ビジネス計算ツール<small style="color:rgba(255,255,255,.5)">by Free BizDoc</small></a>
+  <div class="links"><a href="/tools/gensen">源泉徴収税の計算</a><a href="/tools/shouhizei">消費税の計算</a><a href="/tools/furikomi">請求額→振込額の計算</a><a href="/tools/inshi">収入印紙の金額判定</a><a href="/tools/shiharai">支払期日の計算</a><a href="/tools/hiwari">日割り計算</a><a href="/tools/invoice-check">インボイス番号チェッカー</a><a href="https://free-bizdocs.com/">Free BizDoc</a><a href="https://free-bizdocs.com/privacy">プライバシーポリシー</a></div>
+  <p class="dis">本ツールの計算結果は作成支援を目的とした参考値です。税率・税法は変更されることがあります。税務上の最終判断は税理士等の専門家にご確認ください。© 2026 Free BizDoc</p>
+</div></footer>
+<script src="/tools/calc.js?v=1"></script>
+<script>
+(function(){var F=window.FB;var amt=document.getElementById('amt');F.fmtNum(amt);
+function calc(){var a=F.num(amt);var tr=+F.segVal('tax');var tax=Math.floor(a*tr/100);var total=a+tax;var base=(F.segVal('base')==='in')?total:a;var g=F.gensen(base);var rate=base>1000000?'10.21%／20.42%':'10.21%';
+document.getElementById('r-gensen').textContent=F.yen(g);document.getElementById('r-gensen2').textContent='−'+F.yen(g);document.getElementById('r-amt').textContent=F.yen(a);document.getElementById('r-tax').textContent=F.yen(tax);document.getElementById('r-total').textContent=F.yen(total);document.getElementById('r-net').textContent=F.yen(total-g);document.getElementById('r-rate').textContent=rate;
+document.getElementById('cta').href=F.invoiceLink([['業務委託報酬',1,'式',a,tr,1]],{no:'源泉徴収税（'+rate+'）を差し引いた金額をお振込みください。'},'gensen');}
+amt.addEventListener('input',calc);F.seg('tax',calc);F.seg('base',calc);calc();})();
+</script>
+</body>
+</html>

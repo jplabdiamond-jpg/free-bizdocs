@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>請求金額から振込額を計算（消費税＋源泉徴収）｜無料・登録不要 - ビジネス計算ツール by Free BizDoc</title>
+<meta name="description" content="フリーランス・個人事業主向け。報酬額を入れると、消費税を足し、源泉徴収税を引いた実際の振込額（手取り）と請求書の記載内訳が分かります。">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://free-bizdocs.com/tools/furikomi">
+<meta property="og:type" content="website"><meta property="og:url" content="https://free-bizdocs.com/tools/furikomi"><meta property="og:title" content="請求金額から振込額を計算（消費税＋源泉徴収）｜無料・登録不要 - ビジネス計算ツール by Free BizDoc"><meta property="og:description" content="フリーランス・個人事業主向け。報酬額を入れると、消費税を足し、源泉徴収税を引いた実際の振込額（手取り）と請求書の記載内訳が分かります。"><meta property="og:image" content="https://free-bizdocs.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16213A">
+<link rel="icon" href="https://free-bizdocs.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/calc.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "ビジネス計算ツール by Free BizDoc", "url": "https://free-bizdocs.com/tools/", "publisher": {"@type": "Organization", "name": "Free BizDoc", "url": "https://free-bizdocs.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ビジネス計算ツール", "item": "https://free-bizdocs.com/tools/"}, {"@type": "ListItem", "position": 2, "name": "請求額→振込額の計算", "item": "https://free-bizdocs.com/tools/furikomi"}]}, {"@type": "WebApplication", "name": "請求額→振込額の計算ツール", "url": "https://free-bizdocs.com/tools/furikomi", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "Free BizDoc", "url": "https://free-bizdocs.com/"}}]}</script>
+</head>
+<body>
+<header class="header"><div class="container">
+  <a class="wordmark" href="/tools">ビジネス計算ツール<small>by Free BizDoc</small></a>
+  <nav class="hnav" aria-label="ツール一覧"><a href="/tools/gensen">源泉徴収</a><a href="/tools/shouhizei">消費税</a><a href="/tools/furikomi" aria-current="page">振込額</a><a href="/tools/inshi">収入印紙</a><a href="/tools/shiharai">支払期日</a><a href="/tools/hiwari">日割り</a><a href="/tools/invoice-check">番号チェック</a></nav>
+</div></header>
+<main>
+<div class="container"><nav class="crumb" aria-label="パンくず"><a href="/tools">ビジネス計算ツール</a><span>/</span><span>請求額→振込額の計算</span></nav></div>
+<section class="container top"><p class="kicker">無料・登録不要・入力はブラウザ内だけ</p><h1>請求金額から振込額を計算（消費税＋源泉徴収）</h1><p>フリーランス・個人事業主向け。報酬額を入れると、消費税を足し、源泉徴収税を引いた実際の振込額（手取り）と請求書の記載内訳が分かります。</p></section>
+<section class="container"><div class="calc">
+  <div class="c-in">
+    <div class="f"><label for="amt">報酬額（税抜・本体価格）</label><div class="in"><span class="u">¥</span><input id="amt" inputmode="numeric" value="300,000" autocomplete="off"></div><small>見積や契約で決めた税抜の金額。</small></div>
+    <div class="row2">
+      <div class="f"><label>消費税</label><div class="seg" id="tax"><button data-v="10" aria-pressed="true">10%</button><button data-v="8" aria-pressed="false">8%</button><button data-v="0" aria-pressed="false">なし</button></div></div>
+      <div class="f"><label>源泉徴収</label><div class="seg" id="wh"><button data-v="1" aria-pressed="true">あり</button><button data-v="0" aria-pressed="false">なし</button></div></div>
+    </div>
+    <div class="f"><label for="fee">振込手数料（先方負担なら0）</label><div class="in"><span class="u">¥</span><input id="fee" inputmode="numeric" value="0" autocomplete="off"></div><small>自分（受取側）負担で差し引かれる場合に入力。</small></div>
+  </div>
+  <div class="c-out">
+    <div class="bl">実際の振込額（手取り）</div><div class="big" id="r-net">¥299,370</div>
+    <div class="brk">
+      <div class="r"><span class="k">報酬額（税抜）</span><span class="v" id="r-amt">¥300,000</span></div>
+      <div class="r"><span class="k">消費税 <span id="r-rate">10%</span></span><span class="v" id="r-tax">¥30,000</span></div>
+      <div class="r"><span class="k">請求額（税込）</span><span class="v" id="r-total">¥330,000</span></div>
+      <div class="r m"><span class="k">源泉徴収税</span><span class="v" id="r-gensen">−¥30,630</span></div>
+      <div class="r m"><span class="k">振込手数料</span><span class="v" id="r-fee">−¥0</span></div>
+      <div class="r t"><span class="k">差引お振込額</span><span class="v" id="r-net2">¥299,370</span></div>
+    </div>
+    <p class="note">源泉徴収は税抜報酬額を対象に計算（請求書で消費税を区分記載する前提）。差し引かれた源泉税は確定申告で精算されます。</p>
+    <div class="cta"><a class="btn btn-primary" id="cta" href="#" rel="noopener">この内訳で請求書を作る（無料）</a></div>
+  </div>
+</div></section>
+<section class="container sec"><h2>請求額と振込額が違う理由</h2><div class="prose">
+<p>フリーランスが30万円の仕事をしても、口座に30万円が振り込まれるとは限りません。請求書には<strong>消費税が上乗せ</strong>され、支払側はそこから<strong>源泉徴収税を差し引いて</strong>振り込むからです。この3つの金額の関係を把握しておくと、入金額の確認や確定申告が楽になります。</p>
+<table><tr><th>項目</th><th>金額（例）</th></tr><tr><td>報酬額（税抜）</td><td>¥300,000</td></tr><tr><td>＋ 消費税10%</td><td>¥30,000</td></tr><tr><td>＝ 請求額（税込）</td><td>¥330,000</td></tr><tr><td>− 源泉徴収税 10.21%（税抜額に対して）</td><td>¥30,630</td></tr><tr><td>＝ 振込額</td><td>¥299,370</td></tr></table>
+<p><strong>源泉徴収された税金は戻ってくる？</strong>　源泉徴収税は所得税の前払いです。確定申告で1年分の所得税を計算し、源泉徴収済みの金額が多ければ差額が<strong>還付</strong>されます。支払調書や請求書控えで年間の源泉徴収額を把握しておきましょう。</p>
+<p><strong>振込手数料はどちらが負担？</strong>　法律上の原則は支払う側（債務者）負担ですが、商習慣で受取側負担になっている取引もあります。見積や契約時に明記し、請求書の備考にも「振込手数料は貴社にてご負担ください」と書いておくとトラブルを防げます。</p>
+</div></section>
+<section class="container sec"><h2>よくある質問</h2><div class="faq"><details open><summary><span class="q">Q</span><span>源泉徴収されるかどうかは誰が決めますか？</span></summary><div class="a">支払側の義務として所得税法で定められています。報酬の種類（原稿料・デザイン料・講演料・士業報酬など）が対象なら、個人への支払時に支払側が必ず源泉徴収します。受取側が選ぶものではありません。</div></details><details><summary><span class="q">Q</span><span>免税事業者でも消費税を請求できますか？</span></summary><div class="a">できます。免税事業者も取引価格に消費税相当額を含めて請求すること自体は可能です。ただし適格請求書（インボイス）は発行できないため、取引先が仕入税額控除を受けられない点に留意してください。</div></details><details><summary><span class="q">Q</span><span>振込額が計算と違っていたら？</span></summary><div class="a">支払側が税込額を源泉徴収の対象にしている、振込手数料を差し引いている、端数処理の方法が違う、のいずれかが多いです。請求書に源泉徴収税額と差引請求額を明記しておくと確認がしやすくなります。</div></details></div></section><section class="container sec"><h2>ほかの計算ツール</h2><div class="others"><a class="oc" href="/tools/gensen"><b>源泉徴収税の計算</b><span>報酬・原稿料・デザイン料などの源泉徴収税額をその場で計算。</span><span class="go">計算する</span></a><a class="oc" href="/tools/shouhizei"><b>消費税の計算</b><span>税抜から税込、税込から税抜を一瞬で換算。</span><span class="go">計算する</span></a><a class="oc" href="/tools/inshi"><b>収入印紙の金額判定</b><span>領収書や契約書に貼る収入印紙はいくら？金額を入れるだけで必要な印紙税額を判定。</span><span class="go">計算する</span></a><a class="oc" href="/tools/shiharai"><b>支払期日の計算</b><span>「月末締め翌月末払い」「20日締め翌々月10日払い」など、取引条件から請求書に書く支払期限の日付を計算。</span><span class="go">計算する</span></a><a class="oc" href="/tools/hiwari"><b>日割り計算</b><span>月額料金や家賃、保守費の日割り金額を計算。</span><span class="go">計算する</span></a></div></section>
+<section class="container bridge">
+  <div><p class="kicker">計算のあとは</p><h2>計算した金額で、そのまま請求書を作る。</h2><p>Free BizDoc なら、登録不要・無料でインボイス対応の請求書・見積書・領収書をPDFにできます。消費税・源泉徴収も自動計算、日本語フォント埋め込みで文字化けしません。</p></div>
+  <div class="acts"><a class="btn btn-primary" href="https://free-bizdocs.com/invoice">請求書を無料で作る</a><a class="btn btn-ghost" href="https://free-bizdocs.com/">作れる書類を見る</a></div>
+</section>
+</main>
+<footer class="footer"><div class="container">
+  <a class="wordmark" href="/tools" style="color:#fff">ビジネス計算ツール<small style="color:rgba(255,255,255,.5)">by Free BizDoc</small></a>
+  <div class="links"><a href="/tools/gensen">源泉徴収税の計算</a><a href="/tools/shouhizei">消費税の計算</a><a href="/tools/furikomi">請求額→振込額の計算</a><a href="/tools/inshi">収入印紙の金額判定</a><a href="/tools/shiharai">支払期日の計算</a><a href="/tools/hiwari">日割り計算</a><a href="/tools/invoice-check">インボイス番号チェッカー</a><a href="https://free-bizdocs.com/">Free BizDoc</a><a href="https://free-bizdocs.com/privacy">プライバシーポリシー</a></div>
+  <p class="dis">本ツールの計算結果は作成支援を目的とした参考値です。税率・税法は変更されることがあります。税務上の最終判断は税理士等の専門家にご確認ください。© 2026 Free BizDoc</p>
+</div></footer>
+<script src="/tools/calc.js?v=1"></script>
+<script>
+(function(){var F=window.FB;var amt=document.getElementById('amt'),fee=document.getElementById('fee');F.fmtNum(amt);F.fmtNum(fee);
+function calc(){var a=F.num(amt),tr=+F.segVal('tax'),wh=F.segVal('wh')==='1',f=F.num(fee);var tax=Math.floor(a*tr/100),total=a+tax,g=wh?F.gensen(a):0,net=total-g-f;
+document.getElementById('r-amt').textContent=F.yen(a);document.getElementById('r-rate').textContent=tr+'%';document.getElementById('r-tax').textContent=F.yen(tax);document.getElementById('r-total').textContent=F.yen(total);document.getElementById('r-gensen').textContent='−'+F.yen(g);document.getElementById('r-fee').textContent='−'+F.yen(f);document.getElementById('r-net').textContent=F.yen(net);document.getElementById('r-net2').textContent=F.yen(net);
+document.getElementById('cta').href=F.invoiceLink([['業務委託報酬',1,'式',a,tr,wh?1:0]],{no:f>0?'振込手数料は弊社負担です。':'振込手数料は貴社にてご負担ください。'},'furikomi');}
+[amt,fee].forEach(function(e){e.addEventListener('input',calc);});F.seg('tax',calc);F.seg('wh',calc);calc();})();
+</script>
+</body>
+</html>

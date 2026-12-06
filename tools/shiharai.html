@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>支払期日 計算ツール（締め日・支払サイト）｜無料・登録不要 - ビジネス計算ツール by Free BizDoc</title>
+<meta name="description" content="「月末締め翌月末払い」「20日締め翌々月10日払い」など、取引条件から請求書に書く支払期限の日付を計算。土日祝の前倒し・後ろ倒しにも対応。">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://free-bizdocs.com/tools/shiharai">
+<meta property="og:type" content="website"><meta property="og:url" content="https://free-bizdocs.com/tools/shiharai"><meta property="og:title" content="支払期日 計算ツール（締め日・支払サイト）｜無料・登録不要 - ビジネス計算ツール by Free BizDoc"><meta property="og:description" content="「月末締め翌月末払い」「20日締め翌々月10日払い」など、取引条件から請求書に書く支払期限の日付を計算。土日祝の前倒し・後ろ倒しにも対応。"><meta property="og:image" content="https://free-bizdocs.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16213A">
+<link rel="icon" href="https://free-bizdocs.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/calc.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "ビジネス計算ツール by Free BizDoc", "url": "https://free-bizdocs.com/tools/", "publisher": {"@type": "Organization", "name": "Free BizDoc", "url": "https://free-bizdocs.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ビジネス計算ツール", "item": "https://free-bizdocs.com/tools/"}, {"@type": "ListItem", "position": 2, "name": "支払期日の計算", "item": "https://free-bizdocs.com/tools/shiharai"}]}, {"@type": "WebApplication", "name": "支払期日の計算ツール", "url": "https://free-bizdocs.com/tools/shiharai", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "Free BizDoc", "url": "https://free-bizdocs.com/"}}]}</script>
+</head>
+<body>
+<header class="header"><div class="container">
+  <a class="wordmark" href="/tools">ビジネス計算ツール<small>by Free BizDoc</small></a>
+  <nav class="hnav" aria-label="ツール一覧"><a href="/tools/gensen">源泉徴収</a><a href="/tools/shouhizei">消費税</a><a href="/tools/furikomi">振込額</a><a href="/tools/inshi">収入印紙</a><a href="/tools/shiharai" aria-current="page">支払期日</a><a href="/tools/hiwari">日割り</a><a href="/tools/invoice-check">番号チェック</a></nav>
+</div></header>
+<main>
+<div class="container"><nav class="crumb" aria-label="パンくず"><a href="/tools">ビジネス計算ツール</a><span>/</span><span>支払期日の計算</span></nav></div>
+<section class="container top"><p class="kicker">無料・登録不要・入力はブラウザ内だけ</p><h1>支払期日 計算ツール（締め日・支払サイト）</h1><p>「月末締め翌月末払い」「20日締め翌々月10日払い」など、取引条件から請求書に書く支払期限の日付を計算。土日祝の前倒し・後ろ倒しにも対応。</p></section>
+<section class="container"><div class="calc">
+  <div class="c-in">
+    <div class="f"><label for="issue">請求日（納品日・締め対象日）</label><div class="in"><input id="issue" type="date"></div></div>
+    <div class="row2">
+      <div class="f"><label for="close">締め日</label><div class="in"><select id="close"><option value="31">月末締め</option><option value="20">20日締め</option><option value="25">25日締め</option><option value="15">15日締め</option><option value="10">10日締め</option><option value="0">締めなし（請求日起点）</option></select></div></div>
+      <div class="f"><label for="pay">支払日</label><div class="in"><select id="pay"><option value="1-31">翌月末払い</option><option value="2-31">翌々月末払い</option><option value="1-10">翌月10日払い</option><option value="1-15">翌月15日払い</option><option value="1-20">翌月20日払い</option><option value="1-25">翌月25日払い</option><option value="2-10">翌々月10日払い</option><option value="0-30">30日後</option><option value="0-60">60日後</option><option value="0-14">14日後</option><option value="0-7">7日後</option></select></div></div>
+    </div>
+    <div class="f"><label>支払日が土日祝のとき</label><div class="seg" id="hol"><button data-v="prev" aria-pressed="true">前営業日に前倒し</button><button data-v="next" aria-pressed="false">翌営業日に後ろ倒し</button><button data-v="none" aria-pressed="false">そのまま</button></div><small>日本の祝日（振替休日含む）と土日を考慮します。</small></div>
+  </div>
+  <div class="c-out">
+    <div class="bl">支払期限</div><div class="big" id="r-big" style="font-size:clamp(30px,4vw,44px)">—</div>
+    <div class="brk">
+      <div class="r"><span class="k">締め日</span><span class="v" id="r-close">—</span></div>
+      <div class="r"><span class="k">本来の支払日</span><span class="v" id="r-raw">—</span></div>
+      <div class="r"><span class="k">請求日からの日数</span><span class="v" id="r-days">—</span></div>
+    </div>
+    <p class="note" id="r-note"></p>
+    <div class="cta"><a class="btn btn-primary" id="cta" href="#" rel="noopener">この支払期限で請求書を作る（無料）</a></div>
+  </div>
+</div></section>
+<section class="container sec"><h2>締め日と支払サイトの考え方</h2><div class="prose">
+<p>企業間取引では「<strong>月末締め翌月末払い</strong>」のように、一定期間の取引をまとめて締め、決まった日に支払う商習慣があります。締め日から支払日までの期間を<strong>支払サイト</strong>と呼び、「末締め翌月末」なら30日サイト、「末締め翌々月末」なら60日サイトです。</p>
+<table><tr><th>条件</th><th>10月15日納品の場合の支払日</th></tr><tr><td>月末締め 翌月末払い</td><td>11月30日</td></tr><tr><td>月末締め 翌々月末払い</td><td>12月31日</td></tr><tr><td>20日締め 翌月末払い</td><td>11月30日（10/15は10/20締め分）</td></tr><tr><td>20日締め 翌月10日払い</td><td>11月10日</td></tr><tr><td>締めなし 30日後</td><td>11月14日</td></tr></table>
+<p><strong>請求書の支払期限欄</strong>には、この計算で求めた日付を記載します。支払日が土日祝に当たる場合の扱い（前倒し・後ろ倒し）は取引先ごとにルールが異なるため、取引開始時に確認しておきましょう。なお下請法の対象取引では、給付を受領した日から<strong>60日以内</strong>に支払期日を定める必要があります。</p>
+</div></section>
+<section class="container sec"><h2>よくある質問</h2><div class="faq"><details open><summary><span class="q">Q</span><span>「翌月末払い」の「末」が30日の月と31日の月で違うのはなぜ？</span></summary><div class="a">「月末」はその月の最終日を指すため、11月なら30日、12月なら31日になります。本ツールは月ごとの日数を自動で判定します。</div></details><details><summary><span class="q">Q</span><span>支払サイトが長すぎるのは違法ですか？</span></summary><div class="a">下請法の対象となる取引では、受領日から60日以内のできる限り短い期間内に支払期日を定めなければなりません。対象外の取引でも、長期の支払サイトは資金繰りを圧迫するため、契約時に交渉の余地があります。</div></details><details><summary><span class="q">Q</span><span>請求書の支払期限は必ず書く必要がありますか？</span></summary><div class="a">法律上の必須記載事項ではありませんが、入金遅延を防ぐために記載するのが一般的です。適格請求書（インボイス）の必須項目には含まれません。</div></details></div></section><section class="container sec"><h2>ほかの計算ツール</h2><div class="others"><a class="oc" href="/tools/gensen"><b>源泉徴収税の計算</b><span>報酬・原稿料・デザイン料などの源泉徴収税額をその場で計算。</span><span class="go">計算する</span></a><a class="oc" href="/tools/shouhizei"><b>消費税の計算</b><span>税抜から税込、税込から税抜を一瞬で換算。</span><span class="go">計算する</span></a><a class="oc" href="/tools/furikomi"><b>請求額→振込額の計算</b><span>フリーランス・個人事業主向け。</span><span class="go">計算する</span></a><a class="oc" href="/tools/inshi"><b>収入印紙の金額判定</b><span>領収書や契約書に貼る収入印紙はいくら？金額を入れるだけで必要な印紙税額を判定。</span><span class="go">計算する</span></a><a class="oc" href="/tools/hiwari"><b>日割り計算</b><span>月額料金や家賃、保守費の日割り金額を計算。</span><span class="go">計算する</span></a></div></section>
+<section class="container bridge">
+  <div><p class="kicker">計算のあとは</p><h2>計算した金額で、そのまま請求書を作る。</h2><p>Free BizDoc なら、登録不要・無料でインボイス対応の請求書・見積書・領収書をPDFにできます。消費税・源泉徴収も自動計算、日本語フォント埋め込みで文字化けしません。</p></div>
+  <div class="acts"><a class="btn btn-primary" href="https://free-bizdocs.com/invoice">請求書を無料で作る</a><a class="btn btn-ghost" href="https://free-bizdocs.com/">作れる書類を見る</a></div>
+</section>
+</main>
+<footer class="footer"><div class="container">
+  <a class="wordmark" href="/tools" style="color:#fff">ビジネス計算ツール<small style="color:rgba(255,255,255,.5)">by Free BizDoc</small></a>
+  <div class="links"><a href="/tools/gensen">源泉徴収税の計算</a><a href="/tools/shouhizei">消費税の計算</a><a href="/tools/furikomi">請求額→振込額の計算</a><a href="/tools/inshi">収入印紙の金額判定</a><a href="/tools/shiharai">支払期日の計算</a><a href="/tools/hiwari">日割り計算</a><a href="/tools/invoice-check">インボイス番号チェッカー</a><a href="https://free-bizdocs.com/">Free BizDoc</a><a href="https://free-bizdocs.com/privacy">プライバシーポリシー</a></div>
+  <p class="dis">本ツールの計算結果は作成支援を目的とした参考値です。税率・税法は変更されることがあります。税務上の最終判断は税理士等の専門家にご確認ください。© 2026 Free BizDoc</p>
+</div></footer>
+<script src="/tools/calc.js?v=1"></script>
+<script>
+(function(){var F=window.FB;var issue=document.getElementById('issue'),cl=document.getElementById('close'),py=document.getElementById('pay');
+var today=new Date();issue.value=today.toISOString().slice(0,10);
+function pad(n){return (n<10?'0':'')+n;} function fmt(d){return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+'日月火水木金土'[d.getDay()]+'）';} function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function lastDay(y,m){return new Date(y,m+1,0).getDate();}
+// 祝日（2026-2027）: 国民の祝日に関する法律に基づく。春分・秋分は公表値。
+var HOL={'2026':['01-01','01-12','02-11','02-23','03-20','04-29','05-03','05-04','05-05','05-06','07-20','08-11','09-21','09-22','09-23','10-12','11-03','11-23'],'2027':['01-01','01-11','02-11','02-23','03-21','03-22','04-29','05-03','05-04','05-05','07-19','08-11','09-20','09-23','10-11','11-03','11-23']};
+function isHol(d){var y=String(d.getFullYear()),k=pad(d.getMonth()+1)+'-'+pad(d.getDate());return d.getDay()===0||d.getDay()===6||((HOL[y]||[]).indexOf(k)>=0);}
+function calc(){var d=new Date(issue.value+'T00:00:00');if(isNaN(d))return;var c=+cl.value;var closeDate;
+if(c===0){closeDate=new Date(d);}else{var y=d.getFullYear(),m=d.getMonth();var cd=Math.min(c,lastDay(y,m));if(d.getDate()>cd){m++;if(m>11){m=0;y++;}cd=Math.min(c,lastDay(y,m));}closeDate=new Date(y,m,cd);}
+var pv=py.value.split('-'),mo=+pv[0],dd=+pv[1];var raw;
+if(mo===0){raw=new Date(closeDate);raw.setDate(raw.getDate()+dd);}else{var yy=closeDate.getFullYear(),mm=closeDate.getMonth()+mo;raw=new Date(yy,mm,Math.min(dd,lastDay(yy,((mm%12)+12)%12 + 0)));raw=new Date(yy,mm,1);raw.setDate(Math.min(dd,lastDay(raw.getFullYear(),raw.getMonth())));}
+var fin=new Date(raw),mode=F.segVal('hol'),moved=false;if(mode!=='none'){while(isHol(fin)){fin.setDate(fin.getDate()+(mode==='prev'?-1:1));moved=true;}}
+document.getElementById('r-big').textContent=fmt(fin);document.getElementById('r-close').textContent=c===0?'（締めなし）':fmt(closeDate);document.getElementById('r-raw').textContent=fmt(raw)+(isHol(raw)?' 休':'');document.getElementById('r-days').textContent=Math.round((fin-d)/86400000)+'日';
+document.getElementById('r-note').textContent=moved?'本来の支払日が土日祝のため'+(mode==='prev'?'前営業日':'翌営業日')+'に調整しました。':'祝日は2026〜2027年の国民の祝日を反映しています。';
+var it=[['業務委託費',1,'式',0,10,0]];document.getElementById('cta').href=F.invoiceLink(it,{no:'お支払期限：'+fmt(fin)+'　（'+cl.options[cl.selectedIndex].text+' '+py.options[py.selectedIndex].text+'）'},'shiharai');}
+issue.addEventListener('change',calc);cl.addEventListener('change',calc);py.addEventListener('change',calc);F.seg('hol',calc);calc();})();
+</script>
+</body>
+</html>

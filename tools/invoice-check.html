@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インボイス番号チェッカー｜登録番号(T＋13桁)の形式を無料で確認 - ビジネス計算ツール by Free BizDoc</title>
+<meta name="description" content="インボイスの登録番号（T＋13桁）が正しい形式かをその場で確認。国税庁の検査用数字（チェックディジット）に適合するかを自動判定。登録不要・無料、入力はブラウザ内だけ。">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://free-bizdocs.com/tools/invoice-check">
+<meta property="og:type" content="website"><meta property="og:url" content="https://free-bizdocs.com/tools/invoice-check"><meta property="og:title" content="インボイス番号チェッカー｜登録番号(T＋13桁)の形式を無料で確認"><meta property="og:description" content="インボイスの登録番号（T＋13桁）が正しい形式かをその場で確認。国税庁の検査用数字に適合するかを自動判定。登録不要・無料。"><meta property="og:image" content="https://free-bizdocs.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16213A">
+<link rel="icon" href="https://free-bizdocs.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/calc.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"ビジネス計算ツール by Free BizDoc","url":"https://free-bizdocs.com/tools/","publisher":{"@type":"Organization","name":"Free BizDoc","url":"https://free-bizdocs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ビジネス計算ツール","item":"https://free-bizdocs.com/tools/"},{"@type":"ListItem","position":2,"name":"インボイス番号チェッカー","item":"https://free-bizdocs.com/tools/invoice-check"}]},{"@type":"WebApplication","name":"インボイス番号チェッカー","url":"https://free-bizdocs.com/tools/invoice-check","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"Free BizDoc","url":"https://free-bizdocs.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"このツールは登録番号が実在するか確認できますか？","acceptedAnswer":{"@type":"Answer","text":"本ツールは番号の形式（T＋13桁）と、国税庁の検査用数字（チェックディジット）に適合するかを確認します。入力ミスや桁誤りの発見に役立ちます。事業者名まで含めた実在確認は、国税庁の適格請求書発行事業者公表サイトでご確認ください。"}},{"@type":"Question","name":"登録番号の「T」の後の13桁は何ですか？","acceptedAnswer":{"@type":"Answer","text":"法人の場合はその法人の13桁の法人番号、個人事業者・人格のない社団等の場合は法人番号とは異なる固有の13桁の番号が割り当てられます。いずれも先頭1桁が検査用数字、続く12桁が基礎番号です。"}},{"@type":"Question","name":"形式が正しければ必ず有効な事業者ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。形式チェックはあくまで桁数と検査用数字の整合を見るものです。登録の有効・失効や事業者名は、国税庁の公表サイトで最新情報をご確認ください。"}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="container">
+  <a class="wordmark" href="/tools">ビジネス計算ツール<small>by Free BizDoc</small></a>
+  <nav class="hnav" aria-label="ツール一覧"><a href="/tools/gensen">源泉徴収</a><a href="/tools/shouhizei">消費税</a><a href="/tools/furikomi">振込額</a><a href="/tools/inshi">収入印紙</a><a href="/tools/shiharai">支払期日</a><a href="/tools/hiwari">日割り</a><a href="/tools/invoice-check" aria-current="page">番号チェック</a></nav>
+</div></header>
+<main>
+<div class="container"><nav class="crumb" aria-label="パンくず"><a href="/tools">ビジネス計算ツール</a><span>/</span><span>インボイス番号チェッカー</span></nav></div>
+<section class="container top"><p class="kicker">無料・登録不要・入力はブラウザ内だけ</p><h1>インボイス番号チェッカー（T＋13桁）</h1><p>インボイスの登録番号が正しい形式かをその場で確認します。国税庁の検査用数字（チェックディジット）に適合するかを自動判定し、入力ミスや桁誤りを見つけられます。登録不要・無料。</p></section>
+<section class="container"><div class="calc">
+  <div class="c-in">
+    <div class="f"><label for="num">登録番号</label><div class="in"><span class="u">T</span><input id="num" inputmode="numeric" placeholder="1234567890123" autocomplete="off" aria-describedby="numhelp"></div><small id="numhelp">「T」や半角/全角、ハイフン・スペースは自動で除去します。13桁の数字を入力してください（Tは付けても付けなくてもOK）。</small></div>
+    <div class="f"><button class="btn btn-primary" id="checkbtn" type="button" style="width:100%">形式をチェックする</button></div>
+    <div class="f"><button class="btn btn-ghost" id="lookupbtn" type="button" style="width:100%" hidden>国税庁で実在も確認する（登録名を表示）</button><small id="lookupnote" hidden>国税庁の公表データに照会します。通信環境により数秒かかる場合があります。</small></div>
+  </div>
+  <div class="c-out">
+    <div class="bl">判定結果</div><div class="big" id="verdict" style="font-size:clamp(20px,4vw,30px);line-height:1.3">番号を入力してチェック</div>
+    <div class="brk" id="brk" hidden>
+      <div class="r"><span class="k">入力された番号</span><span class="v" id="r-input">—</span></div>
+      <div class="r"><span class="k">桁数</span><span class="v" id="r-len">—</span></div>
+      <div class="r m"><span class="k">検査用数字</span><span class="v" id="r-cd">—</span></div>
+    </div>
+    <div id="lookup-out" hidden style="margin-top:12px"></div>
+    <p class="note">このツールは番号の<strong>形式</strong>（桁数・検査用数字）を確認するものです。事業者名や登録の有効・失効などの最新情報は、必ず<a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">国税庁 適格請求書発行事業者公表サイト</a>でご確認ください。</p>
+    <div class="cta"><a class="btn btn-primary" id="cta" href="https://free-bizdocs.com/invoice" rel="noopener">登録番号つきの請求書を作る（無料）</a></div>
+  </div>
+</div></section>
+<section class="container sec"><h2>インボイス登録番号（T＋13桁）の仕組み</h2><div class="prose">
+<p>適格請求書（インボイス）に記載する<strong>登録番号は「T」＋13桁の数字</strong>で構成されます。法人の場合はその法人の13桁の<strong>法人番号</strong>がそのまま使われ、個人事業者や人格のない社団等には、法人番号とは重複しない固有の13桁が割り当てられます。</p>
+<p>13桁のうち<strong>先頭1桁が「検査用数字（チェックディジット）」</strong>、続く12桁が「基礎番号」です。検査用数字は、基礎番号から一定の計算式で導かれるため、入力ミスや桁の誤りがあると形式チェックで検出できます。計算式は次のとおりです。</p>
+<table><tr><th>項目</th><th>内容</th></tr><tr><td>検査用数字</td><td>9 −（ 基礎番号の各桁 × 重み の合計 ÷ 9 の余り ）</td></tr><tr><td>重み</td><td>基礎番号を下の桁から数えて、奇数番目は1、偶数番目は2</td></tr></table>
+<p>本ツールはこの国税庁の算式に沿って、入力された番号の検査用数字が整合するかを判定します。ブラウザ内だけで計算し、番号を外部へ送信しません（「国税庁で実在も確認する」を押した場合のみ、照会のため国税庁へ番号を送信します）。</p>
+<div class="callout" style="background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #f59e0b;border-radius:10px;padding:13px 16px;margin:4px 0 0"><strong>形式チェックの限界：</strong>形式が正しくても、その番号が実在し、現在も有効な登録事業者であるとは限りません。取引の可否を判断する際は、必ず国税庁の公表サイトで最新の登録状況・事業者名をご確認ください。</div>
+</div></section>
+<section class="container sec"><h2>よくある質問</h2><div class="faq">
+<details open><summary><span class="q">Q</span><span>このツールは登録番号が実在するか確認できますか？</span></summary><div class="a">本ツールは番号の形式（T＋13桁）と、国税庁の検査用数字（チェックディジット）に適合するかを確認します。入力ミスや桁誤りの発見に役立ちます。事業者名まで含めた実在確認は、国税庁の<a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">適格請求書発行事業者公表サイト</a>でご確認ください。</div></details>
+<details><summary><span class="q">Q</span><span>登録番号の「T」の後の13桁は何ですか？</span></summary><div class="a">法人の場合はその法人の13桁の法人番号、個人事業者・人格のない社団等の場合は法人番号とは異なる固有の13桁の番号です。いずれも先頭1桁が検査用数字、続く12桁が基礎番号です。</div></details>
+<details><summary><span class="q">Q</span><span>形式が正しければ必ず有効な事業者ですか？</span></summary><div class="a">いいえ。形式チェックはあくまで桁数と検査用数字の整合を見るものです。登録の有効・失効や事業者名は、国税庁の公表サイトで最新情報をご確認ください。</div></details>
+<details><summary><span class="q">Q</span><span>入力した番号はどこかに送信されますか？</span></summary><div class="a">形式チェックはお使いのブラウザ内だけで計算し、番号を送信しません。「国税庁で実在も確認する」ボタンを押した場合のみ、照会のために番号が送信されます。</div></details>
+</div></section>
+<section class="container sec"><h2>ほかの計算ツール</h2><div class="others"><a class="oc" href="/tools/gensen"><b>源泉徴収税の計算</b><span>報酬・原稿料などの源泉徴収税額を計算。</span><span class="go">計算する</span></a><a class="oc" href="/tools/shouhizei"><b>消費税の計算</b><span>税抜から税込、税込から税抜を一瞬で換算。</span><span class="go">計算する</span></a><a class="oc" href="/tools/furikomi"><b>請求額→振込額の計算</b><span>フリーランス・個人事業主向け。</span><span class="go">計算する</span></a><a class="oc" href="/tools/inshi"><b>収入印紙の金額判定</b><span>領収書や契約書に貼る収入印紙はいくら？</span><span class="go">判定する</span></a></div></section>
+<section class="container bridge">
+  <div><p class="kicker">確認のあとは</p><h2>登録番号を入れて、そのまま請求書を作る。</h2><p>Free BizDoc なら、登録不要・無料でインボイス対応の請求書・見積書・領収書をPDFにできます。自社情報に登録番号（T＋13桁）を入れておけば、PDFに自動で記載。消費税・源泉徴収も自動計算します。</p></div>
+  <div class="acts"><a class="btn btn-primary" href="https://free-bizdocs.com/invoice">請求書を無料で作る</a><a class="btn btn-ghost" href="https://free-bizdocs.com/">作れる書類を見る</a></div>
+</section>
+</main>
+<footer class="footer"><div class="container">
+  <a class="wordmark" href="/tools" style="color:#fff">ビジネス計算ツール<small style="color:rgba(255,255,255,.5)">by Free BizDoc</small></a>
+  <div class="links"><a href="/tools/gensen">源泉徴収税の計算</a><a href="/tools/shouhizei">消費税の計算</a><a href="/tools/furikomi">請求額→振込額の計算</a><a href="/tools/inshi">収入印紙の金額判定</a><a href="/tools/shiharai">支払期日の計算</a><a href="/tools/hiwari">日割り計算</a><a href="/tools/invoice-check">インボイス番号チェッカー</a><a href="https://free-bizdocs.com/">Free BizDoc</a><a href="https://free-bizdocs.com/privacy">プライバシーポリシー</a></div>
+</div></footer>
+<script src="/invoice-check/check.js?v=1"></script>
+</body>
+</html>

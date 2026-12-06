@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日割り計算ツール（月額料金・家賃・保守費）｜無料・登録不要 - ビジネス計算ツール by Free BizDoc</title>
+<meta name="description" content="月額料金や家賃、保守費の日割り金額を計算。開始日・終了日を選ぶだけで、月の日数に応じた日割額と消費税込みの請求額が出ます。">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://free-bizdocs.com/tools/hiwari">
+<meta property="og:type" content="website"><meta property="og:url" content="https://free-bizdocs.com/tools/hiwari"><meta property="og:title" content="日割り計算ツール（月額料金・家賃・保守費）｜無料・登録不要 - ビジネス計算ツール by Free BizDoc"><meta property="og:description" content="月額料金や家賃、保守費の日割り金額を計算。開始日・終了日を選ぶだけで、月の日数に応じた日割額と消費税込みの請求額が出ます。"><meta property="og:image" content="https://free-bizdocs.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16213A">
+<link rel="icon" href="https://free-bizdocs.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/calc.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "ビジネス計算ツール by Free BizDoc", "url": "https://free-bizdocs.com/tools/", "publisher": {"@type": "Organization", "name": "Free BizDoc", "url": "https://free-bizdocs.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ビジネス計算ツール", "item": "https://free-bizdocs.com/tools/"}, {"@type": "ListItem", "position": 2, "name": "日割り計算", "item": "https://free-bizdocs.com/tools/hiwari"}]}, {"@type": "WebApplication", "name": "日割り計算ツール", "url": "https://free-bizdocs.com/tools/hiwari", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "Free BizDoc", "url": "https://free-bizdocs.com/"}}]}</script>
+</head>
+<body>
+<header class="header"><div class="container">
+  <a class="wordmark" href="/tools">ビジネス計算ツール<small>by Free BizDoc</small></a>
+  <nav class="hnav" aria-label="ツール一覧"><a href="/tools/gensen">源泉徴収</a><a href="/tools/shouhizei">消費税</a><a href="/tools/furikomi">振込額</a><a href="/tools/inshi">収入印紙</a><a href="/tools/shiharai">支払期日</a><a href="/tools/hiwari" aria-current="page">日割り</a><a href="/tools/invoice-check">番号チェック</a></nav>
+</div></header>
+<main>
+<div class="container"><nav class="crumb" aria-label="パンくず"><a href="/tools">ビジネス計算ツール</a><span>/</span><span>日割り計算</span></nav></div>
+<section class="container top"><p class="kicker">無料・登録不要・入力はブラウザ内だけ</p><h1>日割り計算ツール（月額料金・家賃・保守費）</h1><p>月額料金や家賃、保守費の日割り金額を計算。開始日・終了日を選ぶだけで、月の日数に応じた日割額と消費税込みの請求額が出ます。</p></section>
+<section class="container"><div class="calc">
+  <div class="c-in">
+    <div class="f"><label for="amt">月額料金（税抜）</label><div class="in"><span class="u">¥</span><input id="amt" inputmode="numeric" value="50,000" autocomplete="off"></div></div>
+    <div class="row2">
+      <div class="f"><label for="from">利用開始日</label><div class="in"><input id="from" type="date"></div></div>
+      <div class="f"><label for="to">利用終了日（含む）</label><div class="in"><input id="to" type="date"></div></div>
+    </div>
+    <div class="f"><label>1か月の日数の基準</label><div class="seg" id="basis"><button data-v="actual" aria-pressed="true">その月の実日数（28〜31日）</button><button data-v="30" aria-pressed="false">一律30日</button></div></div>
+    <div class="row2">
+      <div class="f"><label>消費税</label><div class="seg" id="tax"><button data-v="10" aria-pressed="true">10%</button><button data-v="0" aria-pressed="false">なし</button></div></div>
+      <div class="f"><label>端数処理</label><div class="seg" id="rnd"><button data-v="floor" aria-pressed="true">切り捨て</button><button data-v="round" aria-pressed="false">四捨五入</button></div></div>
+    </div>
+  </div>
+  <div class="c-out">
+    <div class="bl">日割り金額（税抜）</div><div class="big" id="r-big">—</div>
+    <div class="brk" id="r-rows"></div>
+    <div class="r" style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(255,255,255,.14);margin-top:6px"><span style="color:rgba(255,255,255,.75)">消費税</span><b id="r-tax" style="font-family:var(--fd)">—</b></div>
+    <div class="r" style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:rgba(255,255,255,.75)">請求額（税込）</span><b id="r-total" style="font-family:var(--fd);color:#9FB5FF;font-size:18px">—</b></div>
+    <p class="note" id="r-note"></p>
+    <div class="cta"><a class="btn btn-primary" id="cta" href="#" rel="noopener">この金額で請求書を作る（無料）</a></div>
+  </div>
+</div></section>
+<section class="container sec"><h2>日割り計算の方法</h2><div class="prose">
+<p>月の途中で契約を開始・終了したときの料金は、<strong>月額 ÷ その月の日数 × 利用日数</strong>で日割り計算するのが一般的です。たとえば月額50,000円のサービスを10月20日から利用開始した場合、10月は31日あるので 50,000 ÷ 31 × 12日 ＝ <strong>19,354円</strong>（切り捨て）になります。</p>
+<table><tr><th>方式</th><th>特徴</th></tr><tr><td>実日数方式</td><td>その月の日数（28〜31日）で割る。最も一般的で公平</td></tr><tr><td>一律30日方式</td><td>月の長さに関係なく30日で割る。計算が簡単で、保守契約や家賃で採用例が多い</td></tr></table>
+<p><strong>複数月にまたがる場合</strong>は、月ごとに「その月の利用日数 ÷ その月の日数 × 月額」を計算して合算します。本ツールは開始日から終了日までを月単位に分割し、丸々1か月の月は月額、端の月だけ日割りで計算します。</p>
+<p><strong>端数処理</strong>は契約書や利用規約に定めがあればそれに従い、なければ切り捨てが無難です。請求書には「10月20日〜10月31日分（12日間）日割り」のように<strong>対象期間と日数を明記</strong>すると、先方の確認がスムーズです。</p>
+</div></section>
+<section class="container sec"><h2>よくある質問</h2><div class="faq"><details open><summary><span class="q">Q</span><span>家賃の日割りは何日で割りますか？</span></summary><div class="a">賃貸借契約書の定めによりますが、その月の実日数で割る方式と、一律30日で割る方式のどちらかが一般的です。契約書に記載がなければ管理会社に確認してください。</div></details><details><summary><span class="q">Q</span><span>終了日は日数に含めますか？</span></summary><div class="a">本ツールは終了日を含めて計算しています（10月20日〜10月31日なら12日間）。契約によっては終了日を含めない場合があるため、条件を確認してください。</div></details><details><summary><span class="q">Q</span><span>日割り額にも消費税はかかりますか？</span></summary><div class="a">課税取引であれば日割り後の金額に消費税がかかります。税込月額から日割りする場合は結果が1円程度ずれることがあるため、税抜で日割りしてから消費税を計算する方法をおすすめします。</div></details></div></section><section class="container sec"><h2>ほかの計算ツール</h2><div class="others"><a class="oc" href="/tools/gensen"><b>源泉徴収税の計算</b><span>報酬・原稿料・デザイン料などの源泉徴収税額をその場で計算。</span><span class="go">計算する</span></a><a class="oc" href="/tools/shouhizei"><b>消費税の計算</b><span>税抜から税込、税込から税抜を一瞬で換算。</span><span class="go">計算する</span></a><a class="oc" href="/tools/furikomi"><b>請求額→振込額の計算</b><span>フリーランス・個人事業主向け。</span><span class="go">計算する</span></a><a class="oc" href="/tools/inshi"><b>収入印紙の金額判定</b><span>領収書や契約書に貼る収入印紙はいくら？金額を入れるだけで必要な印紙税額を判定。</span><span class="go">計算する</span></a><a class="oc" href="/tools/shiharai"><b>支払期日の計算</b><span>「月末締め翌月末払い」「20日締め翌々月10日払い」など、取引条件から請求書に書く支払期限の日付を計算。</span><span class="go">計算する</span></a></div></section>
+<section class="container bridge">
+  <div><p class="kicker">計算のあとは</p><h2>計算した金額で、そのまま請求書を作る。</h2><p>Free BizDoc なら、登録不要・無料でインボイス対応の請求書・見積書・領収書をPDFにできます。消費税・源泉徴収も自動計算、日本語フォント埋め込みで文字化けしません。</p></div>
+  <div class="acts"><a class="btn btn-primary" href="https://free-bizdocs.com/invoice">請求書を無料で作る</a><a class="btn btn-ghost" href="https://free-bizdocs.com/">作れる書類を見る</a></div>
+</section>
+</main>
+<footer class="footer"><div class="container">
+  <a class="wordmark" href="/tools" style="color:#fff">ビジネス計算ツール<small style="color:rgba(255,255,255,.5)">by Free BizDoc</small></a>
+  <div class="links"><a href="/tools/gensen">源泉徴収税の計算</a><a href="/tools/shouhizei">消費税の計算</a><a href="/tools/furikomi">請求額→振込額の計算</a><a href="/tools/inshi">収入印紙の金額判定</a><a href="/tools/shiharai">支払期日の計算</a><a href="/tools/hiwari">日割り計算</a><a href="/tools/invoice-check">インボイス番号チェッカー</a><a href="https://free-bizdocs.com/">Free BizDoc</a><a href="https://free-bizdocs.com/privacy">プライバシーポリシー</a></div>
+  <p class="dis">本ツールの計算結果は作成支援を目的とした参考値です。税率・税法は変更されることがあります。税務上の最終判断は税理士等の専門家にご確認ください。© 2026 Free BizDoc</p>
+</div></footer>
+<script src="/tools/calc.js?v=1"></script>
+<script>
+(function(){var F=window.FB;var amt=document.getElementById('amt'),fr=document.getElementById('from'),to=document.getElementById('to');F.fmtNum(amt);
+var t0=new Date();fr.value=t0.toISOString().slice(0,10);var t1=new Date(t0.getFullYear(),t0.getMonth()+1,0);to.value=t1.getFullYear()+'-'+String(t1.getMonth()+1).padStart(2,'0')+'-'+String(t1.getDate()).padStart(2,'0');
+function lastDay(y,m){return new Date(y,m+1,0).getDate();}
+function calc(){var a=F.num(amt),f=new Date(fr.value+'T00:00:00'),e=new Date(to.value+'T00:00:00');if(isNaN(f)||isNaN(e)||e<f){document.getElementById('r-big').textContent='—';return;}
+var basis=F.segVal('basis'),m=F.segVal('rnd'),tr=+F.segVal('tax');var rows=[],sum=0,items=[];var cur=new Date(f.getFullYear(),f.getMonth(),1);
+while(cur<=e){var y=cur.getFullYear(),mo=cur.getMonth(),ld=lastDay(y,mo);var s=(y===f.getFullYear()&&mo===f.getMonth())?f.getDate():1;var en=(y===e.getFullYear()&&mo===e.getMonth())?e.getDate():ld;var days=en-s+1;var denom=basis==='30'?30:ld;var full=(s===1&&en===ld);var v=full?a:F.roundBy(a*days/denom,m);sum+=v;
+rows.push('<div class="r"><span class="k">'+y+'年'+(mo+1)+'月 '+(full?'（1か月分）':s+'日〜'+en+'日（'+days+'日／'+denom+'日）')+'</span><span class="v">'+F.yen(v)+'</span></div>');
+items.push([(mo+1)+'月分 '+(full?'月額':'日割り '+s+'日〜'+en+'日 '+days+'日分'),1,'式',v,tr,0]);cur=new Date(y,mo+1,1);}
+var tax=Math.floor(sum*tr/100);document.getElementById('r-big').textContent=F.yen(sum);document.getElementById('r-rows').innerHTML=rows.join('');document.getElementById('r-tax').textContent=F.yen(tax);document.getElementById('r-total').textContent=F.yen(sum+tax);
+document.getElementById('r-note').textContent='終了日を含めて日数を数えています。';document.getElementById('cta').href=F.invoiceLink(items,null,'hiwari');}
+[amt].forEach(function(x){x.addEventListener('input',calc);});fr.addEventListener('change',calc);to.addEventListener('change',calc);F.seg('basis',calc);F.seg('rnd',calc);F.seg('tax',calc);calc();})();
+</script>
+</body>
+</html>
