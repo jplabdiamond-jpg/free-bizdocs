@@ -493,7 +493,7 @@ SEGMENTS = [
     ("清掃業に源泉徴収は必要ですか？","清掃などの役務提供は原則として源泉徴収の対象外です。通常は記載不要です。"),
     ("複数現場をまとめて請求できますか？","はい。現場ごとに品目を分けて1枚の請求書にまとめられ、消費税は自動計算されます。"),
   ],
-  "related":[("業種別の請求書一覧","/invoice/industries"),("請求書の書き方","/blog/invoice-how-to"),("インボイス制度とは","/blog/invoice-seido-towa"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("業種別の請求書一覧","/invoice/industries"),("請求書の書き方","/blog/invoice-how-to"),("インボイス制度とは","/blog/invoice-system-basics"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
  },
  {
   "slug":"tutor","name":"家庭教師・個人塾",
@@ -539,7 +539,7 @@ SEGMENTS = [
     ("物販に源泉徴収は必要ですか？","商品の販売は源泉徴収の対象外です。通常は記載不要です。"),
     ("委託販売の手数料はどう表しますか？","売上から差し引く手数料を別記して、差引後の支払額が分かるようにします。"),
   ],
-  "related":[("業種別の請求書一覧","/invoice/industries"),("請求書の書き方","/blog/invoice-how-to"),("インボイス制度とは","/blog/invoice-seido-towa"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("業種別の請求書一覧","/invoice/industries"),("請求書の書き方","/blog/invoice-how-to"),("インボイス制度とは","/blog/invoice-system-basics"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
  },
 ]
 
