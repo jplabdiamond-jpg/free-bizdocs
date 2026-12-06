@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>インボイス番号チェッカー｜登録番号(T＋13桁)の形式を無料で確認 - ビジネス計算ツール by Free BizDoc</title>
-<meta name="description" content="インボイスの登録番号（T＋13桁）が正しい形式かをその場で確認。国税庁の検査用数字（チェックディジット）に適合するかを自動判定。登録不要・無料、入力はブラウザ内だけ。">
+<title>インボイス番号 一括チェッカー｜登録番号(T＋13桁)をまとめて確認・CSV出力｜無料 - ビジネス計算ツール by Free BizDoc</title>
+<meta name="description" content="インボイスの登録番号（T＋13桁）が正しい形式かをその場で判定。複数の番号をまとめて貼り付けて一括チェックでき、結果はCSVでダウンロードできます。取引先リストの期末チェックに。無料・登録不要。">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://free-bizdocs.com/tools/invoice-check">
 <meta property="og:type" content="website"><meta property="og:url" content="https://free-bizdocs.com/tools/invoice-check"><meta property="og:title" content="インボイス番号チェッカー｜登録番号(T＋13桁)の形式を無料で確認"><meta property="og:description" content="インボイスの登録番号（T＋13桁）が正しい形式かをその場で確認。国税庁の検査用数字に適合するかを自動判定。登録不要・無料。"><meta property="og:image" content="https://free-bizdocs.com/og.jpg">
@@ -23,7 +23,7 @@
 </div></header>
 <main>
 <div class="container"><nav class="crumb" aria-label="パンくず"><a href="/tools">ビジネス計算ツール</a><span>/</span><span>インボイス番号チェッカー</span></nav></div>
-<section class="container top"><p class="kicker">無料・登録不要・入力はブラウザ内だけ</p><h1>インボイス番号チェッカー（T＋13桁）</h1><p>インボイスの登録番号が正しい形式かをその場で確認します。国税庁の検査用数字（チェックディジット）に適合するかを自動判定し、入力ミスや桁誤りを見つけられます。登録不要・無料。</p></section>
+<section class="container top"><p class="kicker">無料・登録不要・入力はブラウザ内だけ</p><h1>インボイス番号チェッカー（T＋13桁・一括対応）</h1><p>インボイスの登録番号が正しい形式かをその場で確認します。<strong>複数の番号をまとめて貼り付けて一括チェック</strong>でき、結果はCSVで書き出せます。国税庁の検査用数字（チェックディジット）に適合するかを自動判定し、入力ミスや桁誤りを見つけられます。登録不要・無料。</p></section>
 <section class="container"><div class="calc">
   <div class="c-in">
     <div class="f"><label for="num">登録番号</label><div class="in"><span class="u">T</span><input id="num" inputmode="numeric" placeholder="1234567890123" autocomplete="off" aria-describedby="numhelp"></div><small id="numhelp">「T」や半角/全角、ハイフン・スペースは自動で除去します。13桁の数字を入力してください（Tは付けても付けなくてもOK）。</small></div>
@@ -40,6 +40,21 @@
     <div id="lookup-out" hidden style="margin-top:12px"></div>
     <p class="note">このツールは番号の<strong>形式</strong>（桁数・検査用数字）を確認するものです。事業者名や登録の有効・失効などの最新情報は、必ず<a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">国税庁 適格請求書発行事業者公表サイト</a>でご確認ください。</p>
     <div class="cta"><a class="btn btn-primary" id="cta" href="https://free-bizdocs.com/invoice" rel="noopener">登録番号つきの請求書を作る（無料）</a></div>
+  </div>
+</div></section>
+<section class="container"><div class="calc" id="bulk">
+  <div class="c-in">
+    <div class="f"><label for="bulknum">まとめてチェック（最大100件）</label>
+      <textarea id="bulknum" rows="9" placeholder="T1234567890123&#10;T2345678901234&#10;1234567890123" autocomplete="off" aria-describedby="bulkhelp" style="width:100%;padding:11px 12px;border:1px solid var(--line,#d9e2ee);border-radius:10px;font:inherit;font-size:15px;line-height:1.7;resize:vertical"></textarea>
+      <small id="bulkhelp">改行・カンマ・スペース区切りで貼り付けてください。「T」やハイフン・全角は自動で整えます。取引先リストの期末チェックにどうぞ。</small></div>
+    <div class="f"><button class="btn btn-primary" id="bulkbtn" type="button" style="width:100%">まとめてチェックする</button></div>
+    <div class="f"><button class="btn btn-ghost" id="csvbtn" type="button" style="width:100%" hidden>結果をCSVでダウンロード</button></div>
+  </div>
+  <div class="c-out">
+    <div class="bl">一括チェック結果</div>
+    <div class="big" id="bulk-sum" style="font-size:clamp(18px,3.4vw,26px);line-height:1.35">番号を貼り付けてチェック</div>
+    <div id="bulk-out" style="margin-top:12px;max-height:420px;overflow:auto"></div>
+    <p class="note" id="bulk-note">入力内容はチェックのために送信されますが、保存はしません。最新・正確な内容は<a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">国税庁 適格請求書発行事業者公表サイト</a>でご確認ください。</p>
   </div>
 </div></section>
 <section class="container sec"><h2>インボイス登録番号（T＋13桁）の仕組み</h2><div class="prose">
@@ -65,6 +80,6 @@
   <a class="wordmark" href="/tools" style="color:#fff">ビジネス計算ツール<small style="color:rgba(255,255,255,.5)">by Free BizDoc</small></a>
   <div class="links"><a href="/tools/gensen">源泉徴収税の計算</a><a href="/tools/shouhizei">消費税の計算</a><a href="/tools/furikomi">請求額→振込額の計算</a><a href="/tools/inshi">収入印紙の金額判定</a><a href="/tools/shiharai">支払期日の計算</a><a href="/tools/hiwari">日割り計算</a><a href="/tools/invoice-check">インボイス番号チェッカー</a><a href="https://free-bizdocs.com/">Free BizDoc</a><a href="https://free-bizdocs.com/privacy">プライバシーポリシー</a></div>
 </div></footer>
-<script src="/invoice-check/check.js?v=1"></script>
+<script src="/tools/invoice-check.js?v=1"></script>
 </body>
 </html>
