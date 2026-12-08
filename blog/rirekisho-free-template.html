@@ -43,6 +43,16 @@
 .dlbtns{display:flex;gap:7px;flex-wrap:wrap}
 .dlbtns a{flex:1 1 auto;text-align:center;font-size:13.5px;font-weight:800;color:#fff;background:var(--ac,#1766e6);border-radius:7px;padding:8px 10px;text-decoration:none;min-width:62px}
 .dlbtns a:hover{filter:brightness(1.08)}
+.smpl{margin:0 0 26px}
+.smpl h3{margin:0 0 9px!important}
+.smplgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px}
+@media(max-width:620px){.smplgrid{grid-template-columns:1fr}}
+.smplgrid figure{margin:0}
+.smplgrid img{width:100%;height:auto;display:block;border:1px solid #d9e2ee;border-radius:8px;background:#fff}
+.smplgrid figcaption{font-size:12.5px;color:#5a6b80;margin:6px 0 0;line-height:1.6}
+.smpldl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13.5px}
+.smpldl a{font-weight:800;color:#fff;background:#2b3a4d;border-radius:7px;padding:8px 14px;text-decoration:none}
+.smpldl a:hover{filter:brightness(1.15)}
 .dlnote{font-size:12.5px!important;color:#5a6b80!important;line-height:1.75!important;margin:11px 0 0!important}
 </style>
 <meta property="og:type" content="article">
@@ -81,7 +91,7 @@
       <span class="dlbtns"><a href="/tools/template-files/rirekisho-jis.docx" download>Word</a><a href="/tools/template-files/rirekisho-jis.xlsx" download>Excel</a><a href="/tools/template-files/rirekisho-jis.pdf" download>PDF</a></span>
     </div>
   </div>
-  <p class="dlnote">A4・2枚／登録不要・無料・商用利用OK。PDFは印刷して手書きで使えます。<a href="/rirekisho">ブラウザで入力して写真付きPDFを作る</a>こともできます。</p>
+  <p class="dlnote">A4・2枚／登録不要・無料・商用利用OK。PDFは印刷して手書きで使えます。<a href="#kinyurei">記入例を見る</a>｜<a href="/rirekisho">ブラウザで入力して写真付きPDFを作る</a>こともできます。</p>
 </div>
 
 <h2>パソコン作成の履歴書でOK</h2>
@@ -111,6 +121,29 @@
 <li><strong>証明写真をアップロード</strong>して配置</li>
 <li><strong>PDFで保存</strong>して、印刷またはメールで提出</li>
 </ol>
+
+<h2 id="kinyurei">記入例</h2>
+<p>架空の人物（32歳・事務職からの転職）で全欄を埋めた記入例です。学歴・職歴の書き方、「以上」の位置、志望の動機の分量などの目安にしてください。<strong>厚生労働省版とJIS様式版は同じ人物</strong>で作ってあるので、2つの様式の違いもそのまま見比べられます。</p>
+
+<div class="smpl">
+<h3>厚生労働省様式例の記入例</h3>
+<div class="smplgrid">
+<figure><img src="/blog/img/rirekisho-mhlw-sample-1.webp" alt="厚生労働省様式例の履歴書 記入例 1枚目（氏名・現住所・学歴・職歴）" width="1000" height="1413" loading="lazy"><figcaption>1枚目：氏名・連絡先・学歴・職歴</figcaption></figure>
+<figure><img src="/blog/img/rirekisho-mhlw-sample-2.webp" alt="厚生労働省様式例の履歴書 記入例 2枚目（免許・資格・志望の動機・本人希望記入欄）" width="1000" height="1413" loading="lazy"><figcaption>2枚目：免許・資格・志望の動機・本人希望記入欄</figcaption></figure>
+</div>
+<p class="smpldl"><a href="/tools/template-files/rirekisho-mhlw-sample.pdf" download>記入例PDFをダウンロード</a><span>性別欄は「男」と記入した例ですが、様式例では任意記載のため空欄のままでも構いません。</span></p>
+</div>
+
+<div class="smpl">
+<h3>JIS様式例ベースの記入例</h3>
+<div class="smplgrid">
+<figure><img src="/blog/img/rirekisho-jis-sample-1.webp" alt="JIS様式例ベースの履歴書 記入例 1枚目（氏名・現住所・学歴・職歴）" width="1000" height="1413" loading="lazy"><figcaption>1枚目：厚生労働省版と同じ内容</figcaption></figure>
+<figure><img src="/blog/img/rirekisho-jis-sample-2.webp" alt="JIS様式例ベースの履歴書 記入例 2枚目（通勤時間・扶養家族数・配偶者欄あり）" width="1000" height="1413" loading="lazy"><figcaption>2枚目：下部に通勤時間・扶養家族数・配偶者の欄が入ります</figcaption></figure>
+</div>
+<p class="smpldl"><a href="/tools/template-files/rirekisho-jis-sample.pdf" download>記入例PDFをダウンロード</a><span>違いは性別欄の形式と、2枚目下部の4つの欄だけです。</span></p>
+</div>
+
+<div class="callout">記入例は<strong>そのまま提出しないでください</strong>。人物・社名・連絡先はすべて架空のものです。書き方の参考としてお使いください。</div>
 
 <h2>このテンプレートと様式例の対応</h2>
 <p>厚生労働省版は、公表されている様式例と<strong>同じ項目構成</strong>にしています。性別欄は様式例どおり「※性別」の任意記載欄とし、「※「性別」欄：記載は任意です。未記載とすることも可能です。」の注記も入れています。写真欄の注意書きも様式例の文言に合わせました。</p>

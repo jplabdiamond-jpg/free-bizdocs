@@ -43,6 +43,16 @@
 .dlbtns{display:flex;gap:7px;flex-wrap:wrap}
 .dlbtns a{flex:1 1 auto;text-align:center;font-size:13.5px;font-weight:800;color:#fff;background:var(--ac,#1766e6);border-radius:7px;padding:8px 10px;text-decoration:none;min-width:62px}
 .dlbtns a:hover{filter:brightness(1.08)}
+.smpl{margin:0 0 26px}
+.smpl h3{margin:0 0 9px!important}
+.smplgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px}
+@media(max-width:620px){.smplgrid{grid-template-columns:1fr}}
+.smplgrid figure{margin:0}
+.smplgrid img{width:100%;height:auto;display:block;border:1px solid #d9e2ee;border-radius:8px;background:#fff}
+.smplgrid figcaption{font-size:12.5px;color:#5a6b80;margin:6px 0 0;line-height:1.6}
+.smpldl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13.5px}
+.smpldl a{font-weight:800;color:#fff;background:#2b3a4d;border-radius:7px;padding:8px 14px;text-decoration:none}
+.smpldl a:hover{filter:brightness(1.15)}
 .dlnote{font-size:12.5px!important;color:#5a6b80!important;line-height:1.75!important;margin:11px 0 0!important}
 </style>
 <meta property="og:type" content="article">
@@ -80,8 +90,21 @@
       <span class="dlbtns"><a href="/tools/template-files/rirekisho-mhlw.docx" download>厚労省 Word</a><a href="/tools/template-files/rirekisho-jis.docx" download>JIS Word</a><a href="/blog/rirekisho-free-template">他の形式</a></span>
     </div>
   </div>
-  <p class="dlnote">登録不要・無料・商用利用OK。<a href="/shokumu">ブラウザで入力してPDFを作る</a>こともできます。</p>
+  <p class="dlnote">登録不要・無料・商用利用OK。<a href="#kinyurei">記入例を見る</a>｜<a href="/shokumu">ブラウザで入力してPDFを作る</a>こともできます。</p>
 </div>
+
+<h2 id="kinyurei">記入例</h2>
+<p>架空の人物（32歳・営業事務から業務管理へ、同一社で9年）で全欄を埋めた記入例です。実績に数字を入れる書き方、スキルの分類のしかた、自己PRの分量の目安としてお使いください。<a href="/blog/rirekisho-free-template#kinyurei">履歴書の記入例</a>と<strong>同じ人物</strong>で作ってあるので、2つの書類の内容をどう対応させるかも確認できます。</p>
+<div class="smpl">
+<div class="smplgrid">
+<figure><img src="/blog/img/shokumu-keirekisho-sample-1.webp" alt="職務経歴書 記入例 1枚目（職務要約・職務経歴）" width="1000" height="1413" loading="lazy"><figcaption>1枚目：職務要約・職務経歴</figcaption></figure>
+<figure><img src="/blog/img/shokumu-keirekisho-sample-2.webp" alt="職務経歴書 記入例 2枚目（実績・活かせる経験とスキル・資格・自己PR）" width="1000" height="1413" loading="lazy"><figcaption>2枚目：実績・活かせる経験・スキル・資格・自己PR</figcaption></figure>
+</div>
+<p class="smpldl"><a href="/tools/template-files/shokumu-keirekisho-sample.pdf" download>記入例PDFをダウンロード</a><span>人物・社名・実績はすべて架空のものです。</span></p>
+</div>
+<div class="callout">記入例は<strong>そのまま提出しないでください</strong>。書き方の参考としてお使いください。</div>
+
+
 
 <h2>職務経歴書の3つの形式</h2>
 <ul><li><strong>逆編年式</strong>：直近の職歴から新しい順に書く。もっとも一般的で、今の実力を見せやすい</li><li><strong>編年式</strong>：古い順に書く。キャリアの積み上げを時系列で見せたいとき向き</li><li><strong>キャリア式</strong>：職務内容ごとにまとめる。専門性や職種が明確な人、転職回数が多い人向き</li></ul>
