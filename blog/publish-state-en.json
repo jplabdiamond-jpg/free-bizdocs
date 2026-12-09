@@ -1,14 +1,14 @@
 {
-  "day": "2026-12-08",
+  "day": "2026-12-09",
   "count": 1,
-  "lastEpoch": 1796724656,
+  "lastEpoch": 1796811029,
   "slots": [
-    563,
-    797,
-    942
+    554,
+    736,
+    896
   ],
   "todayCats": [
-    "Purchasing"
+    "Industries"
   ],
-  "rot": 5
+  "rot": 0
 }
