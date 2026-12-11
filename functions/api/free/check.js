@@ -5,6 +5,23 @@ import { json, verifyPassToken, getCookie } from '../../_lib.js';
 const WINDOW = 3600;  // 秒
 const LIMIT = 2;
 
+// 日次の利用集計（収益化の判断用）。free_usage は1時間で消えるため、
+// 「何枚発行されたか」「何回 上限に当たったか」をページ別・日別に残す。個人情報は持たない。
+const DAILY_DDL = 'CREATE TABLE IF NOT EXISTS free_daily (day TEXT NOT NULL, page TEXT NOT NULL, issued INTEGER NOT NULL DEFAULT 0, blocked INTEGER NOT NULL DEFAULT 0, passed INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, page))';
+function pageOf(request) {
+  try { const r = request.headers.get('Referer'); if (r) return (new URL(r).pathname || '/').slice(0, 80); } catch (e) {}
+  return '(unknown)';
+}
+async function bumpDaily(env, request, col) {
+  try {
+    const day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); // JST
+    await env.DB.batch([
+      env.DB.prepare(DAILY_DDL),
+      env.DB.prepare(`INSERT INTO free_daily (day, page, ${col}) VALUES (?, ?, 1) ON CONFLICT(day, page) DO UPDATE SET ${col} = ${col} + 1`).bind(day, pageOf(request)),
+    ]);
+  } catch (e) { /* 計測失敗は無視 */ }
+}
+
 // レート制限のキー。IPv6は /64 プレフィックスで束ねる。
 // （家庭用IPv6はプライバシー拡張で末尾64bitが頻繁に変わり、/128のままだと
 //   制限をすり抜けてしまうため。IPv4はそのまま使う。）
@@ -37,7 +54,7 @@ export async function onRequestPost(context) {
   const { env, request } = context;
   // 1日パスが有効なら消費せず無制限に許可
   const pass = await verifyPassToken(env.SESSION_SECRET, getCookie(request, 'fb_pass'));
-  if (pass) return json({ ok: true, remaining: 999, limit: LIMIT, pass: true });
+  if (pass) { context.waitUntil(bumpDaily(env, request, 'passed')); return json({ ok: true, remaining: 999, limit: LIMIT, pass: true }); }
   const ip = ipKey(request);
   const now = Math.floor(Date.now() / 1000);
   const since = now - WINDOW;
@@ -46,9 +63,11 @@ export async function onRequestPost(context) {
   if (used >= LIMIT) {
     const oldest = (row && row.oldest) || now;
     const retryMin = Math.max(1, Math.ceil((oldest + WINDOW - now) / 60));
+    context.waitUntil(bumpDaily(env, request, 'blocked'));
     return json({ ok: false, remaining: 0, retry_min: retryMin, limit: LIMIT }, 429);
   }
   await env.DB.prepare('INSERT INTO free_usage (ip, ts) VALUES (?, ?)').bind(ip, now).run();
+  context.waitUntil(bumpDaily(env, request, 'issued'));
   // 古い行を掃除（ベストエフォート）
   try { await env.DB.prepare('DELETE FROM free_usage WHERE ts < ?').bind(since - WINDOW).run(); } catch (e) {}
   return json({ ok: true, remaining: Math.max(0, LIMIT - used - 1), limit: LIMIT });
