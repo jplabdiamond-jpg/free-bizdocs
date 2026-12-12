@@ -65,7 +65,16 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "7969ecaa0a1b9bacae1861547c2ec3fe"
-        run: npx --yes wrangler@3 pages deploy . --project-name=seikyu-hub-demo --branch=main --commit-dirty=true
+        run: |
+          # .assetsignore は Pages への直接アップロードでは効かないため、除外したコピーを作ってそこからデプロイする
+          rm -rf /tmp/site && cp -a . /tmp/site && cd /tmp/site
+          rm -rf .git .github scripts node_modules blog/_drafts en/blog/_drafts blog/img-src
+          rm -f .assetsignore .gitignore .dev.vars .env build-site.py build-en.py build-en-blog.py build-segments.py \
+                index.new.html index.newlp.html blog/publish-state.json blog/publish-state-en.json \
+                publish-result.json publish-result-en.json logo.orig.png _sample-invoice.html
+          find . -type f \( -name '*.sql' -o -name '*.md' -o -name '*.bak' -o -name '*.add' -o -name '*.zip' -o -name '*.csv' -o -name '*.bak-*' \) -delete
+          test -f index.html && test -d functions && test -f _headers && test -f wrangler.toml
+          npx --yes wrangler@3 pages deploy . --project-name=seikyu-hub-demo --branch=main --commit-dirty=true
 
       - name: Commit & push state
         if: steps.res.outputs.any == 'yes'
