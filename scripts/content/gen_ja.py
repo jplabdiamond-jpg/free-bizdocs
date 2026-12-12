@@ -109,7 +109,7 @@ def render(a):
     faq_vis = "\n".join(f'<h3>{esc(f["q"])}</h3>\n<p>{esc(f["a"])}</p>' for f in a["faq"])
 
     rel = "".join(f'<a href="{r["href"]}">{esc(r["label"])}</a>' for r in a["related"])
-    note = a.get("note", "本記事は一般的な実務の解説です。最終的なご判断は彜要に応じて専門家にご確認ください。")
+    note = a.get("note", "本記事は一般的な実務の解説です。最終的なご判断は必要に応じて専門家にご確認ください。")
     cta_href = a.get("cta_href", a.get("tool", "/invoice"))
     cta_label = a["cta_label"]
     bc_label = cardh2
