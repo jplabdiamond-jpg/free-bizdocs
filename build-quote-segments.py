@@ -19,7 +19,7 @@ def prefill_hash(items):
     b = base64.urlsafe_b64encode(payload.encode("utf-8")).decode("ascii").rstrip("=")
     return "#p=" + b
 
-STYLE = """
+STYLE = """.art ul.chk{margin:0 0 20px;padding-left:0;list-style:none}.art ul.chk li{position:relative;padding:7px 0 7px 26px;border-bottom:1px solid #eef2f7;font-size:15px;line-height:1.8}.art ul.chk li:last-child{border-bottom:0}.art ul.chk li:before{content:'';position:absolute;left:6px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--ac,#1766e6)}
 .bgwrap{max-width:860px;margin:0 auto;padding:28px 20px 0}
 .bc{font-size:12.5px;color:var(--faint);margin-bottom:6px}.bc a{color:var(--mut);text-decoration:none}.bc a:hover{text-decoration:underline}
 .art{max-width:720px;margin:0 auto;padding:4px 20px 50px}
@@ -93,6 +93,10 @@ HEADER = ('<header class="hdr"><div class="in"><a class="brand" href="/">'
 
 def yen(n): return "¥{:,}".format(int(n))
 
+def _ex(seg):
+    return EXTRA.get(seg['slug'], {})
+
+
 def body(seg, url):
     cta = ('<a class="cta" href="/quote'+prefill_hash(seg["items"])+'">'
            'この内容で無料作成する →<small>登録不要・有効期限/納期まで記載・そのままPDF</small></a>')
@@ -103,8 +107,12 @@ def body(seg, url):
      '<p class="lead">'+seg["lead"]+'</p>',
      '<div class="chips">'+''.join('<span>'+esc(c)+'</span>' for c in seg["chips"])+'</div>',
      cta,
+     '<h2>'+esc(seg["name"])+'の見積書に入れる項目</h2>',
+     '<p>'+esc(seg["name"])+'の見積書で、入れておきたい項目です。抜けやすいものから先に挙げています。</p>',
+     '<ul class="chk">'+''.join('<li>'+x+'</li>' for x in _ex(seg).get("checklist",[]))+'</ul>',
+     cta,
      '<h2>'+esc(seg["name"])+'の見積書で押さえるポイント</h2>']
-    for h3, bodyhtml in seg["points"]:
+    for h3, bodyhtml in list(seg["points"]) + list(_ex(seg).get("points",[])):
         b.append('<h3>'+esc(h3)+'</h3>'); b.append('<p>'+bodyhtml+'</p>')
     b.append('<h2>よくある品目と書き方</h2>')
     b.append('<p>'+esc(seg["name"])+'でよく使う品目の例です。下のボタンから、この明細があらかじめ入った状態で作成を始められます（金額は編集できます）。</p>')
@@ -119,7 +127,7 @@ def body(seg, url):
     b.append('<p>1. 上のボタンで明細入りの見積書を開く → 2. 金額・取引先・有効期限を調整 → '
              '3. 消費税や但し書きを確認してPDFをダウンロード。登録不要・無料で、作成は1時間に2枚までです。</p>')
     b.append('<h2 id="faq">よくある質問</h2><div class="faq">')
-    for q,a in seg["faqs"]:
+    for q,a in list(seg["faqs"]) + list(_ex(seg).get("faqs",[])):
         b.append('<div class="q"><h3>'+esc(q)+'</h3><p>'+esc(a)+'</p></div>')
     b.append('</div>')
     rel = ''.join('<a href="'+h+'">'+esc(l)+'</a>' for l,h in seg["related"])
@@ -171,6 +179,12 @@ def build_hub():
     h = h.replace("</head>", extra+"\n</head>")
     with open(os.path.join(OUTDIR,"industries.html"),"w",encoding="utf-8") as f: f.write(h+"\n"+body_html)
     print("generated hub: industries")
+
+import importlib.util as _ilu, os as _os
+_sp = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'scripts', 'quote_extra.py')
+_sm = _ilu.module_from_spec(_ilu.spec_from_file_location('quote_extra', _sp))
+_ilu.spec_from_file_location('quote_extra', _sp).loader.exec_module(_sm)
+EXTRA = _sm.EXTRA
 
 SEGMENTS = [
  {

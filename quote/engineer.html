@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="/landing.css?v=20261016c">
-<style>
+<style>.art ul.chk{margin:0 0 20px;padding-left:0;list-style:none}.art ul.chk li{position:relative;padding:7px 0 7px 26px;border-bottom:1px solid #eef2f7;font-size:15px;line-height:1.8}.art ul.chk li:last-child{border-bottom:0}.art ul.chk li:before{content:'';position:absolute;left:6px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--ac,#1766e6)}
 .bgwrap{max-width:860px;margin:0 auto;padding:28px 20px 0}
 .bc{font-size:12.5px;color:var(--faint);margin-bottom:6px}.bc a{color:var(--mut);text-decoration:none}.bc a:hover{text-decoration:underline}
 .art{max-width:720px;margin:0 auto;padding:4px 20px 50px}
@@ -58,6 +58,10 @@
 <p class="lead">システム開発の見積書を<b>登録不要・無料</b>で作成できます。<b>人月単価や工程別（要件定義〜テスト）の内訳</b>を整えて、そのまま日本語PDFにできます。</p>
 <div class="chips"><span>登録不要</span><span>人月・工程別</span><span>有効期限</span><span>PDF即ダウンロード</span></div>
 <a class="cta" href="/quote#p=eyJpdCI6W1si6KaB5Lu25a6a576p44O76Kit6KiIIiwxLjUsIuS6uuaciCIsNzAwMDAwLDEwLDBdLFsi6ZaL55m644O75a6f6KOFIiwzLCLkurrmnIgiLDY1MDAwMCwxMCwwXV19">この内容で無料作成する →<small>登録不要・有効期限/納期まで記載・そのままPDF</small></a>
+<h2>システム開発の見積書に入れる項目</h2>
+<p>システム開発の見積書で、入れておきたい項目です。抜けやすいものから先に挙げています。</p>
+<ul class="chk"><li>工程ごとの内訳（要件定義・設計・実装・テスト）</li><li>人日または人月の数と単価</li><li>対応する動作環境・ブラウザ・端末</li><li><b>スコープ外</b>として扱う作業</li><li>検収の条件と期間</li><li>瑕疵対応（保証）の範囲と期間</li><li>third-party のライセンス費・クラウド利用料の扱い</li></ul>
+<a class="cta" href="/quote#p=eyJpdCI6W1si6KaB5Lu25a6a576p44O76Kit6KiIIiwxLjUsIuS6uuaciCIsNzAwMDAwLDEwLDBdLFsi6ZaL55m644O75a6f6KOFIiwzLCLkurrmnIgiLDY1MDAwMCwxMCwwXV19">この内容で無料作成する →<small>登録不要・有効期限/納期まで記載・そのままPDF</small></a>
 <h2>システム開発の見積書で押さえるポイント</h2>
 <h3>人月・工程別の積算</h3>
 <p>開発見積は、要件定義・設計・開発・テストなどの工程ごと、または人月単価×工数で積算すると根拠が伝わりやすくなります。前提条件（対応ブラウザ・想定件数・外部連携の範囲）を明記すると、認識のズレを防げます。</p>
@@ -65,6 +69,10 @@
 <p>要件が固まる前は「概算見積」とし、要件定義後に確定見積を出す二段階にすると現実的です。スコープ外の変更は別途見積とする旨を備考に記しておきます。</p>
 <h3>有効期限と保守の切り分け</h3>
 <p>見積書には有効期限を入れ、開発費と運用・保守費（月額）を分けて示します。リリース後の保守範囲（障害対応・軽微改修の有無）を明確にしておくと安心です。</p>
+<h3>工程ごとに人日を出す</h3>
+<p>「システム開発一式」ではなく、要件定義・基本設計・実装・テストと工程を分け、それぞれ何人日かを示します。発注側が削れる工程を判断でき、相見積もりでも比較されやすくなります。</p>
+<h3>検収条件を見積に書く</h3>
+<p>「検収は納品後10営業日以内、期間内に指摘がない場合は合格とみなす」といった条件を書いておきます。検収条件のない見積は、いつまでも終わらないプロジェクトの入口になります。</p>
 <h2>よくある品目と書き方</h2>
 <p>システム開発でよく使う品目の例です。下のボタンから、この明細があらかじめ入った状態で作成を始められます（金額は編集できます）。</p>
 <table><thead><tr><th>品目</th><th>数量・単位</th><th class="r">単価の例</th><th>税率</th></tr></thead><tbody>
@@ -78,8 +86,11 @@
 <div class="q"><h3>システム開発の見積はどう積算しますか？</h3><p>工程別、または人月単価×工数で積算し、前提条件（想定件数・外部連携の範囲など）を明記すると根拠が伝わります。</p></div>
 <div class="q"><h3>要件が固まっていない段階でも見積を出せますか？</h3><p>「概算見積」として提示し、要件定義後に確定見積を出す二段階が現実的です。スコープ外は別途見積とします。</p></div>
 <div class="q"><h3>保守費は開発費と分けるべきですか？</h3><p>はい。開発費と月額の保守・運用費を分けて示し、保守範囲を明記しておくとトラブルを防げます。</p></div>
+<div class="q"><h3>人月単価はどう決めればいいですか？</h3><p>自社の原価（人件費・諸経費）に利益率を乗せて算出します。見積書には単価と人月数を分けて示すと、工数調整の相談がしやすくなります。</p></div>
+<div class="q"><h3>保守・運用は見積に含めるべきですか？</h3><p>開発費とは分けてください。開発完了後に月額の保守契約として別見積にするのが一般的です。</p></div>
+<div class="q"><h3>クラウド利用料は誰の負担ですか？</h3><p>実費を発注側負担とするか、自社が立て替えて請求するかを明記します。書いていないと開発費に含まれていると解釈されます。</p></div>
 </div>
-<div class="rel"><b>関連ページ</b><a href="/invoice/engineer">エンジニアの請求書</a><a href="/quote/web-production">Web制作の見積書</a><a href="/blog/quote-how-to">見積書の書き方</a><a href="https://free-bizdocs.com/tools/templates">無料テンプレート</a></div>
+<div class="rel"><b>関連ページ</b><a href="/invoice/engineer">エンジニアの請求書</a><a href="/quote/web-production">Web制作の見積書</a><a href="/blog/quote-how-to">見積書の書き方</a><a href="https://calc.free-bizdocs.com/templates/">無料テンプレート</a></div>
 <p class="note">記載の金額・税計算は作成支援のための例です。税務上の最終判断は専門家にご確認ください。</p>
 </article>
 <script src="/siteheader.js?v=20261019en"></script>
