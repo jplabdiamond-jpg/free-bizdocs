@@ -1,7 +1,11 @@
 /* 提携サービス枠（アフィリエイト）。書類を作り終えた人の「次の一歩」を案内する。
  *
  * 使い方: ページ末尾に <script src="/partners.js" data-group="job" defer></script>
- *   data-group = job（履歴書・職務経歴書など）/ taishoku（退職届）/ biz（請求書など）
+ *   data-group = job（履歴書・職務経歴書・志望動機）/ shinsotsu（エントリーシート）/ engineer（スキルシート）/ taishoku（退職届）
+ *   shinsotsu・engineer が空のときは job の内容を出す。
+ *
+ * 方針（2026-12-14 決定）: 収益の柱は PRO。提携枠は PRO の対象にならない人（求職者・退職する人）向けのページだけに置く。
+ *   請求書・見積書・領収書などの業務用ページには置かない（会計ソフト等は PRO と競合するため）。biz グループは廃止。
  *
  * 安全設計:
  *  - 下の PARTNERS の該当グループが空なら何も表示しない（このファイルを入れただけでは画面は変わらない）。
@@ -13,23 +17,28 @@
  */
 (function () {
   var PARTNERS = {
-    // 転職・就職（履歴書・職務経歴書・エントリーシート・志望動機・スキルシート）
+    // 転職（履歴書・職務経歴書・志望動機）
     job: [],
+    // 新卒・就活（エントリーシート）。空なら job を表示
+    shinsotsu: [],
+    // ITエンジニア（スキルシート）。空なら job を表示
+    engineer: [],
     // 退職（退職届・退職願）
-    taishoku: [],
-    // 事業者（請求書・見積書・領収書・納品書・発注書・確定申告）: 会計ソフトなど
-    biz: []
+    taishoku: []
   };
+  var FALLBACK = { shinsotsu: 'job', engineer: 'job' };
 
   var TITLES = {
     job: '書類ができたら、次は応募先さがし',
-    taishoku: '退職の手続きに不安があるときは',
-    biz: '請求書のあとの帳簿づけも、まとめて楽に'
+    shinsotsu: 'エントリーシートができたら、次は企業さがし',
+    engineer: 'スキルシートができたら、次は案件・求人さがし',
+    taishoku: '退職の手続きに不安があるときは'
   };
 
   var me = document.currentScript || document.querySelector('script[src*="partners.js"]');
   var group = (me && me.getAttribute('data-group')) || '';
   var list = PARTNERS[group];
+  if ((!list || !list.length) && FALLBACK[group]) list = PARTNERS[FALLBACK[group]];
   if (!list || !list.length) return;
 
   function esc(s) {
