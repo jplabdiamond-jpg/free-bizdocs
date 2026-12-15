@@ -21,6 +21,7 @@ drafts = {f[:-5] for f in os.listdir(DRAFTS) if f.endswith(".html")} if os.path.
 todo = [a for a in en_data.ARTICLES if a["slug"] in drafts and not os.path.exists(os.path.join(OG, a["slug"] + ".jpg"))]
 print("missing OG:", len(todo))
 made, skipped = [], []
+fails = 0  # stop after 3 failures in a row (image service rate limit); later runs continue
 orig_fallback = T.fallback_bg
 class _NoPhoto(Exception): pass
 def _no_fallback(*a, **k): raise _NoPhoto()
@@ -28,9 +29,11 @@ T.fallback_bg = _no_fallback
 for a in todo:
     try:
         G.render(a)
-        made.append(a["slug"])
+        made.append(a["slug"]); fails = 0
     except _NoPhoto:
-        skipped.append(a["slug"])
+        skipped.append(a["slug"]); fails += 1
+        if fails >= 3:
+            break
     time.sleep(3)
 T.fallback_bg = orig_fallback
 print("made:", len(made), "skipped (retry later):", " ".join(skipped))
