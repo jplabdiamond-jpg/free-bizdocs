@@ -1,7 +1,12 @@
 /* 提携サービス枠（アフィリエイト）。書類を作り終えた人の「次の一歩」を案内する。
  *
  * 使い方: ページ末尾に <script src="/partners.js" data-group="job" defer></script>
- *   data-group = job（履歴書・職務経歴書など）/ taishoku（退職届）/ biz（請求書など）
+ *   data-group = job（履歴書・職務経歴書・志望動機）/ shinsotsu（エントリーシート）/ engineer（スキルシート）/ taishoku（退職届）
+ *   engineer が空のときは job の内容を出す。shinsotsu（新卒）は job を出さない
+ *   （job の第二新卒エージェントneo は「新卒での就職希望者」を否認条件にしているため）。
+ *
+ * 方針（2026-12-14 決定）: 収益の柱は PRO。提携枠は PRO の対象にならない人（求職者・退職する人）向けのページだけに置く。
+ *   請求書・見積書・領収書などの業務用ページには置かない（会計ソフト等は PRO と競合するため）。biz グループは廃止。
  *
  * 安全設計:
  *  - 下の PARTNERS の該当グループが空なら何も表示しない（このファイルを入れただけでは画面は変わらない）。
@@ -9,27 +14,39 @@
  *  - 表示には必ず「PR」表記を付ける（景品表示法のステルスマーケティング規制への対応）。
  *  - 外部の計測スクリプトは読み込まない。リンクは rel="sponsored noopener" で新しいタブに開く。
  *
- * 1件の書式: { name:'サービス名', lead:'一言（30字前後）', url:'https://…', cta:'無料で登録する' }
+ * 1件の書式: { name:'サービス名', lead:'一言（30字前後）', url:'https://…', pixel:'https://…', cta:'無料で登録する' }
+ *   url   … A8の「広告リンク」テキストリンクの href（https://px.a8.net/svt/ejp?a8mat=…）
+ *   pixel … 同じコードの 1×1 画像の src（https://www●●.a8.net/0.gif?a8mat=…）。表示回数の計測用。任意
+ *   url が空のエントリは表示しない（広告リンク未取得のあいだは何も出ない）。
  */
 (function () {
   var PARTNERS = {
-    // 転職・就職（履歴書・職務経歴書・エントリーシート・志望動機・スキルシート）
-    job: [],
+    // 転職（履歴書・職務経歴書・志望動機）
+    job: [
+      // 2026-12-15 A8で提携承認（ネオキャリア）。対象は19〜29歳。新卒希望・30歳以上は否認。
+      // 訴求NG: ブラック等の表現、高収入をうたう表現、フルリモート等の勤務形態。
+      { name: '第二新卒エージェントneo', lead: '20代の第二新卒・既卒・フリーター向けの無料転職サポート', url: 'https://px.a8.net/svt/ejp?a8mat=4BIRAC+4A7B8A+3Y6M+631SY', pixel: 'https://www16.a8.net/0.gif?a8mat=4BIRAC+4A7B8A+3Y6M+631SY', cta: '無料で相談する' }
+    ],
+    // 新卒・就活（エントリーシート）。空なら job を表示
+    shinsotsu: [],
+    // ITエンジニア（スキルシート）。空なら job を表示
+    engineer: [],
     // 退職（退職届・退職願）
-    taishoku: [],
-    // 事業者（請求書・見積書・領収書・納品書・発注書・確定申告）: 会計ソフトなど
-    biz: []
+    taishoku: []
   };
+  var FALLBACK = { engineer: 'job' };
 
   var TITLES = {
     job: '書類ができたら、次は応募先さがし',
-    taishoku: '退職の手続きに不安があるときは',
-    biz: '請求書のあとの帳簿づけも、まとめて楽に'
+    shinsotsu: 'エントリーシートができたら、次は企業さがし',
+    engineer: 'スキルシートができたら、次は案件・求人さがし',
+    taishoku: '退職の手続きに不安があるときは'
   };
 
   var me = document.currentScript || document.querySelector('script[src*="partners.js"]');
   var group = (me && me.getAttribute('data-group')) || '';
   var list = PARTNERS[group];
+  if ((!list || !list.length) && FALLBACK[group]) list = PARTNERS[FALLBACK[group]];
   if (!list || !list.length) return;
 
   function esc(s) {
@@ -38,11 +55,16 @@
     });
   }
   function safeUrl(u) { return /^https:\/\//.test(u || '') ? u : ''; }
+  function safePixel(u) { return /^https:\/\/[a-z0-9]+\.a8\.net\//.test(u || '') ? u : ''; }
 
+  list = list.filter(function (p) { return safeUrl(p.url); });
+  if (!list.length) return;
   var items = list.map(function (p) {
-    var u = safeUrl(p.url); if (!u) return '';
+    var u = safeUrl(p.url); var px = safePixel(p.pixel);
     return '<li class="pt-item"><div class="pt-txt"><b>' + esc(p.name) + '</b><span>' + esc(p.lead) + '</span></div>'
-      + '<a class="pt-cta" href="' + esc(u) + '" target="_blank" rel="sponsored noopener">' + esc(p.cta || '詳しく見る') + ' →</a></li>';
+      + '<a class="pt-cta" href="' + esc(u) + '" target="_blank" rel="sponsored noopener">' + esc(p.cta || '詳しく見る') + ' →</a>'
+      + (px ? '<img src="' + esc(px) + '" width="1" height="1" alt="" style="position:absolute;width:1px;height:1px;border:0">' : '')
+      + '</li>';
   }).join('');
   if (!items) return;
 
