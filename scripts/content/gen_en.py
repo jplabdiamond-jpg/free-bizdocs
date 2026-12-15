@@ -21,6 +21,13 @@ STYLE = """<style>
 .ablog p{font-size:15.5px;line-height:1.8;color:#24303d;margin:0 0 15px}
 .ablog ul{margin:0 0 18px;padding-left:22px}
 .ablog li{font-size:15.5px;line-height:1.75;color:#24303d;margin:0 0 8px}
+.ablog ol{margin:0 0 18px;padding-left:22px}
+.ablog h3{font-size:17px;font-weight:800;margin:22px 0 8px}
+.ablog .callout{background:var(--soft,#f4f8ff);border:1px solid var(--bd,#dbe5f3);border-left:4px solid var(--ac,#1766e6);border-radius:10px;padding:14px 16px;margin:0 0 18px;font-size:14.5px;line-height:1.75}
+.ablog .callout p{font-size:14.5px;margin:0 0 8px}.ablog .callout p:last-child{margin:0}
+.ablog table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px;display:block;overflow-x:auto}
+.ablog th,.ablog td{border:1px solid var(--bd,#dbe5f3);padding:8px 10px;text-align:left;vertical-align:top}
+.ablog th{background:var(--surf2,#f7fafe);font-weight:700}
 .ablog a{color:var(--ac,#1766e6);font-weight:600}
 .ablog .note{background:#fff6ec;border:1px solid #f3dcc0;border-radius:12px;padding:13px 16px;margin:18px 0;font-size:14px;color:#7a5a2e;line-height:1.7}
 .bfaq{max-width:760px;margin:36px auto 0;padding:0 20px}

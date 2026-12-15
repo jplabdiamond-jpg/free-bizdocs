@@ -68,6 +68,7 @@ function selectSlug() {
   const avail = {};
   for (const s of allDrafts) {
     if (fs.existsSync(path.join(BLOG_DIR, s + '.html'))) continue;
+    if (!fs.existsSync(path.join(BLOG_DIR, 'og', s + '.jpg'))) continue; // OG画像がまだ無い下書きは待つ（ensure_en_og.py が作る）
     (avail[draftCat(s)] = avail[draftCat(s)] || []).push(s);
   }
   const extra = Object.keys(avail).filter((c) => !CATS.includes(c) && avail[c].length);

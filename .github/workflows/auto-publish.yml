@@ -48,6 +48,9 @@ jobs:
           PUBLISH_MODE: ${{ github.event.inputs.mode }}
         run: node scripts/publish.mjs
 
+      - name: Make missing EN OG images (photo only; retried next run if the fetch fails)
+        run: python3 scripts/content/ensure_en_og.py || true
+
       - name: Decide & stage next article (EN)
         env:
           PUBLISH_MODE: ${{ github.event.inputs.mode }}
@@ -86,6 +89,18 @@ jobs:
           git commit -m "auto-publish: ja=[${{ steps.res.outputs.slugs }}] en=[${{ steps.res.outputs.en_slugs }}]"
           git pull --rebase --autostash origin main || true
           git push origin HEAD:main
+
+      - name: Commit new EN OG images (runs that published nothing)
+        if: steps.res.outputs.any != 'yes'
+        run: |
+          if [ -n "$(git status --porcelain en/blog/og)" ]; then
+            git config user.name "free-bizdocs-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add en/blog/og
+            git commit -m "auto-publish: EN OG images for drafts"
+            git pull --rebase --autostash origin main || true
+            git push origin HEAD:main
+          fi
 
       - name: IndexNow ping
         if: steps.res.outputs.any == 'yes'

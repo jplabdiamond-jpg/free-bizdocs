@@ -38,7 +38,7 @@ ls en/blog/*.html en/blog/_drafts/*.html | xargs -n1 basename | sed 's/\.html//'
 ```
 - 各記事を `scripts/content/en_partX.py` に執筆、`en_data.py` で集約。
 - 下書き生成: `cd scripts/content && python3 gen_en.py ../../en/blog/_drafts`
-- OG画像生成: `cd scripts/content && python3 gen_en_og.py ../../en/blog/og`
+- OG画像生成: 自動。公開ワークフローが `ensure_en_og.py` で、OG画像の無い下書きの分だけPollinationsの写真で作る（取得失敗は次回再試行、平板な代替背景では作らない）。publish-en.mjs はOG画像のある下書きだけを公開する。手元で作る場合は `cd scripts/content && python3 gen_en_og.py ../../en/blog/og <slug...>`
   - Pollinations（無料・キーなし）でハイパーリアル写真を取得。稀に402（レート制限）が出るが、
     その場合は合成背景にフォールバックするか、少し待って未生成slugだけ再実行する。
   - **EN記事はOG画像必須**（一覧カード・OGに使用）。12本なら12枚そろえること。
