@@ -129,7 +129,7 @@ priority,category,title,slug,tool_page,status
 128,エントリーシート,エントリーシートの長所・自己PRの書き方｜強みの見つけ方,es-strength,/entrysheet,保留
 129,請求書,請求書PDFにパスワードをかける方法｜メール送付時のセキュリティ,invoice-pdf-password,/invoice,済
 130,納品書,金額なし納品書の書き方｜数量だけ記載するケース,delivery-no-amount,/delivery,済
-131,請求書,複数税率（8%・10%）が混在する請求書の書き方,invoice-multi-tax-rate,/invoice,未
+131,請求書,複数税率（8%・10%）が混在する請求書の書き方,invoice-multi-tax-rate,/invoice,済
 132,見積書,見積書の備考・条件欄の書き方｜追加費用や納期の明記,quote-conditions-field,/quote,未
 133,発注書,発注の取消・変更の進め方｜発注書を出した後の対応,purchase-order-cancel,/purchase-order,未
 134,請求書,請求書の源泉徴収税の書き方｜報酬から差し引く計算と記載例,invoice-withholding,/invoice,未
