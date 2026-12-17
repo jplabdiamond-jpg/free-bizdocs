@@ -49,9 +49,11 @@
 
   var me = document.currentScript || document.querySelector('script[src*="partners.js"]');
   var group = (me && me.getAttribute('data-group')) || '';
-  var list = PARTNERS[group];
-  if ((!list || !list.length) && FALLBACK[group]) list = PARTNERS[FALLBACK[group]];
-  if (!list || !list.length) return;
+  // リンク未取得（url空）のエントリを除いてから判定する。engineer が実質空なら job を出す。
+  function usable(g) { return (PARTNERS[g] || []).filter(function (p) { return safeUrl(p.url); }); }
+  var list = usable(group);
+  if (!list.length && FALLBACK[group]) list = usable(FALLBACK[group]);
+  if (!list.length) return;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -61,8 +63,6 @@
   function safeUrl(u) { return /^https:\/\//.test(u || '') ? u : ''; }
   function safePixel(u) { return /^https:\/\/[a-z0-9]+\.a8\.net\//.test(u || '') ? u : ''; }
 
-  list = list.filter(function (p) { return safeUrl(p.url); });
-  if (!list.length) return;
   var items = list.map(function (p) {
     var u = safeUrl(p.url); var px = safePixel(p.pixel);
     return '<li class="pt-item"><div class="pt-txt"><b>' + esc(p.name) + '</b><span>' + esc(p.lead) + '</span></div>'
