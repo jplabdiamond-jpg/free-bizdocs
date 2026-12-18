@@ -64,6 +64,9 @@ def jsonld(seg, url):
         out += '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>\n'
     return out
 
+# 2026-12-19: 90日間検索表示0の定型ページは noindex,follow（コアアップデート後の整理）。sitemap からも除外済み。
+NOINDEX_SLUGS = set(["construction", "reform", "web-production", "designer", "engineer", "consulting", "event", "cleaning", "gaikou", "photographer", "industries"])
+
 def head(seg, url):
     t = esc(seg["title"]); d = esc(seg["desc"])
     h = ['<!doctype html>','<html lang="ja">','<head>',
@@ -73,7 +76,7 @@ def head(seg, url):
      '<link rel="icon" href="/favicon.ico" sizes="any">',
      '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">',
      '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
-     '<meta name="robots" content="index,follow">',
+     '<meta name="robots" content="' + ('noindex,follow' if seg.get("slug") in NOINDEX_SLUGS else 'index,follow') + '">',
      '<link rel="stylesheet" href="/landing.css?v=20261016c">',
      '<style>'+STYLE+'</style>',
      '<meta property="og:type" content="article">',

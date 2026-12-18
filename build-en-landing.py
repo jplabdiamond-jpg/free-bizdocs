@@ -1209,12 +1209,17 @@ def type_receipt_page(t):
     return '\n'.join(parts)
 
 
+# 2026-12-19: 90日間検索表示0の定型ページは noindex,follow（コアアップデート後の整理）。sitemap からも除外済み。
+NOINDEX_PATHS = set(["/en/receipt/freelancer", "/en/receipt/tutor", "/en/receipt/virtual-assistant", "/en/receipt/marketing", "/en/receipt/catering", "/en/receipt/hair-salon", "/en/receipt/personal-trainer", "/en/receipt/handyman", "/en/receipt/hvac", "/en/receipt/roofing", "/en/receipt/painter", "/en/receipt/videographer", "/en/receipt/translator", "/en/receipt/massage-therapist", "/en/receipt/it-support", "/en/invoice/plumbing", "/en/invoice/auto-repair", "/en/invoice/hair-salon", "/en/invoice/personal-trainer", "/en/invoice/handyman", "/en/invoice/hvac", "/en/invoice/roofing", "/en/invoice/painter", "/en/invoice/videographer", "/en/invoice/translator", "/en/invoice/massage-therapist", "/en/invoice/it-support", "/en/estimate/graphic-designer", "/en/estimate/marketing", "/en/estimate/hair-salon", "/en/estimate/personal-trainer", "/en/estimate/handyman", "/en/estimate/hvac", "/en/estimate/roofing", "/en/estimate/painter", "/en/estimate/videographer", "/en/estimate/translator", "/en/estimate/massage-therapist", "/en/estimate/it-support"])
+
+
 def head(title, desc, url, schema_blocks):
     blocks = '\n'.join('<script type="application/ld+json">%s</script>' % json.dumps(b, ensure_ascii=False) for b in schema_blocks)
     return ('<!doctype html>\n<html lang="en">\n<head>\n'
       '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
       f'<title>{title}</title>\n<meta name="description" content="{desc}">\n'
       f'<link rel="canonical" href="{url}">\n'
+      + ('<meta name="robots" content="noindex,follow">\n' if url.replace(BASE, '') in NOINDEX_PATHS else '') +
       f'<link rel="alternate" hreflang="en" href="{url}">\n<link rel="alternate" hreflang="x-default" href="{url}">\n'
       '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
       '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Free BizDoc">\n'
