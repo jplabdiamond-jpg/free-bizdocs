@@ -30,7 +30,12 @@
     // 新卒・就活（エントリーシート）。空なら job を表示
     shinsotsu: [],
     // ITエンジニア（スキルシート）。空なら job を表示
-    engineer: [],
+    engineer: [
+      // 2026-12-17 A8で提携承認（明光キャリアパートナーズ エンジニア転職）。対象はITエンジニア経験者。東京・大阪以外は否認。
+      // サービス名は A8 素材の表記「strategy career」。成果条件: 新規・エンジニア経験者。否認: 東京・大阪以外の就職希望。
+      // 広告リンク: A8 素材ID 002（テキスト）、掲載サイト 002 Free BizDoc。
+      { name: 'strategy career（明光キャリアパートナーズ）', lead: '東京・大阪で転職したいエンジニア経験者向けの転職支援', url: 'https://px.a8.net/svt/ejp?a8mat=4BIRAC+4BZM1M+5P1E+5YRHE', pixel: 'https://www15.a8.net/0.gif?a8mat=4BIRAC+4BZM1M+5P1E+5YRHE', cta: '詳しく見る' }
+    ],
     // 退職（退職届・退職願）
     taishoku: []
   };
@@ -45,9 +50,11 @@
 
   var me = document.currentScript || document.querySelector('script[src*="partners.js"]');
   var group = (me && me.getAttribute('data-group')) || '';
-  var list = PARTNERS[group];
-  if ((!list || !list.length) && FALLBACK[group]) list = PARTNERS[FALLBACK[group]];
-  if (!list || !list.length) return;
+  // リンク未取得（url空）のエントリを除いてから判定する。engineer が実質空なら job を出す。
+  function usable(g) { return (PARTNERS[g] || []).filter(function (p) { return safeUrl(p.url); }); }
+  var list = usable(group);
+  if (!list.length && FALLBACK[group]) list = usable(FALLBACK[group]);
+  if (!list.length) return;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -57,8 +64,6 @@
   function safeUrl(u) { return /^https:\/\//.test(u || '') ? u : ''; }
   function safePixel(u) { return /^https:\/\/[a-z0-9]+\.a8\.net\//.test(u || '') ? u : ''; }
 
-  list = list.filter(function (p) { return safeUrl(p.url); });
-  if (!list.length) return;
   var items = list.map(function (p) {
     var u = safeUrl(p.url); var px = safePixel(p.pixel);
     return '<li class="pt-item"><div class="pt-txt"><b>' + esc(p.name) + '</b><span>' + esc(p.lead) + '</span></div>'
