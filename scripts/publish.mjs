@@ -44,6 +44,11 @@ let state = { day: '', count: 0, lastEpoch: 0, slots: [] };
 if (fs.existsSync(STATE)) { try { state = JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch {} }
 if (state.day !== today) { state.day = today; state.count = 0; state.slots = genSlots(); }
 
+// 2026-12-19: 11月コアアップデート後の立て直し。公開ペースを週2本（JSTの月・木曜）に絞る。
+// 曜日は 0=日 … 6=土。元に戻すときはこの配列を [0,1,2,3,4,5,6] にする。
+const PUBLISH_WEEKDAYS = [1, 4];
+if (!FORCE && !PUBLISH_WEEKDAYS.includes(dj.getUTCDay())) { saveState(state); writeResult({ published: false, reason: 'off-day' }); process.exit(0); }
+
 // --- 何本公開すべきか（target）と不足分（toPublish）---
 const due = state.slots.filter((m) => m <= nowMin).length;              // 今の時刻までに来たスロット数
 let target = FORCE ? state.count + 1 : Math.min(due, MAX_PER_DAY);

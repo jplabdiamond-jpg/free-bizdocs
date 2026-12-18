@@ -41,6 +41,11 @@ function genSlots() {
 let state = { day: '', count: 0, lastEpoch: 0, slots: [], rot: 0, todayCats: [] };
 if (fs.existsSync(STATE)) { try { state = JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch {} }
 if (state.day !== today) { state.day = today; state.count = 0; state.slots = genSlots(); state.todayCats = []; }
+
+// 2026-12-19: 11月コアアップデート後の立て直し。公開ペースを週1本（JSTの水曜）に絞る。
+// 曜日は 0=日 … 6=土。元に戻すときはこの配列を [0,1,2,3,4,5,6] にする。
+const PUBLISH_WEEKDAYS = [3];
+if (!FORCE && !PUBLISH_WEEKDAYS.includes(dj.getUTCDay())) { saveState(state); writeResult({ published: false, reason: 'off-day' }); process.exit(0); }
 if (typeof state.rot !== 'number') state.rot = 0;
 if (!Array.isArray(state.todayCats)) state.todayCats = [];
 
