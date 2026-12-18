@@ -32,8 +32,9 @@
     // ITエンジニア（スキルシート）。空なら job を表示
     engineer: [
       // 2026-12-17 A8で提携承認（明光キャリアパートナーズ エンジニア転職）。対象はITエンジニア経験者。東京・大阪以外は否認。
-      // url / pixel は A8 の「広告リンク」から取得して貼る（空のあいだは表示されず、job の neo が出る）。
-      { name: '明光キャリアパートナーズ エンジニア転職', lead: '東京・大阪で働きたいITエンジニア経験者向けの無料転職サポート', url: '', pixel: '', cta: '無料で相談する' }
+      // サービス名は A8 素材の表記「strategy career」。成果条件: 新規・エンジニア経験者。否認: 東京・大阪以外の就職希望。
+      // 広告リンク: A8 素材ID 002（テキスト）、掲載サイト 002 Free BizDoc。
+      { name: 'strategy career（明光キャリアパートナーズ）', lead: '東京・大阪で転職したいエンジニア経験者向けの転職支援', url: 'https://px.a8.net/svt/ejp?a8mat=4BIRAC+4BZM1M+5P1E+5YRHE', pixel: 'https://www15.a8.net/0.gif?a8mat=4BIRAC+4BZM1M+5P1E+5YRHE', cta: '詳しく見る' }
     ],
     // 退職（退職届・退職願）
     taishoku: []
