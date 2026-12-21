@@ -55,7 +55,9 @@
     <div id="bulk-out" style="margin-top:12px;max-height:420px;overflow:auto"></div>
     <p class="note" id="bulk-note">入力内容はチェックのために送信されますが、保存はしません。最新・正確な内容は<a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">国税庁 適格請求書発行事業者公表サイト</a>でご確認ください。</p>
   </div>
-</div></section>
+</div>
+<p id="nta-credit" class="note" style="font-size:12px;color:#64748b">このサービスは、適格請求書発行事業者公表システムWeb-API機能を利用して取得した情報をもとに作成しているが、サービスの内容は国税庁によって保証されたものではない。</p>
+</section>
 <section class="container sec"><h2>インボイス登録番号（T＋13桁）の仕組み</h2><div class="prose">
 <p>適格請求書（インボイス）に記載する<strong>登録番号は「T」＋13桁の数字</strong>で構成されます。法人の場合はその法人の13桁の<strong>法人番号</strong>がそのまま使われ、個人事業者や人格のない社団等には、法人番号とは重複しない固有の13桁が割り当てられます。</p>
 <p>13桁のうち<strong>先頭1桁が「検査用数字（チェックディジット）」</strong>、続く12桁が「基礎番号」です。検査用数字は、基礎番号から一定の計算式で導かれるため、入力ミスや桁の誤りがあると形式チェックで検出できます。計算式は次のとおりです。</p>

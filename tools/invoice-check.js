@@ -94,7 +94,9 @@
         if (d.registeredDate) rows += '<div class="r"><span class="k">登録年月日</span><span class="v">' + esc(d.registeredDate) + '</span></div>';
         if (d.address) rows += '<div class="r"><span class="k">所在地</span><span class="v">' + esc(d.address) + '</span></div>';
         if (d.disposalDate || d.expireDate) rows += '<div class="r m"><span class="k">失効・取消</span><span class="v" style="color:#b91c1c">' + esc(d.disposalDate || d.expireDate) + '</span></div>';
-        lookupOut.innerHTML = '<div class="r m"><span class="k">国税庁照会</span><span class="v" style="color:#15803d">登録あり</span></div>' + rows +
+        var st = d.status || '有効';
+        var stHtml = st === '有効' ? '<span class="v" style="color:#15803d">登録あり（有効）</span>' : '<span class="v" style="color:#b91c1c">' + esc(st) + '</span>';
+        lookupOut.innerHTML = '<div class="r m"><span class="k">国税庁照会</span>' + stHtml + '</div>' + rows +
           '<div class="note" style="margin:6px 0 0">最新・正確な内容は<a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">国税庁の公表サイト</a>でご確認ください。</div>';
       })
       .catch(function () {
