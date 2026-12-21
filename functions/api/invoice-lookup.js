@@ -45,7 +45,8 @@ function toRow(a) {
 async function fetchChunk(appId, numbers) {
   const url = `${ENDPOINT}?id=${encodeURIComponent(appId)}&number=${encodeURIComponent(numbers.join(','))}&type=21&history=0`;
   let res;
-  try { res = await fetch(url, { headers: { Accept: 'application/json' } }); }
+  // User-Agent が無いと国税庁側は 403 を返す（公表サイト FAQ 4-8）。Workers の fetch は既定で付けないため明示する。
+  try { res = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'FreeBizDoc-InvoiceCheck/1.0 (+https://free-bizdocs.com/tools/invoice-check)' } }); }
   catch (e) { return { error: 'nta_unreachable' }; }
   if (!res.ok) {
     // 国税庁側のエラー本文（errors[].code など）を短く返す。アプリケーションIDは含まれない。
