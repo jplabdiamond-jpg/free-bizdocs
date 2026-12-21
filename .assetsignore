@@ -5,10 +5,7 @@ wrangler.toml
 .env
 *.md
 node_modules
-build-site.py
-build-en.py
-build-en-blog.py
-build-segments.py
+build-*.py
 
 *.bak
 *.add

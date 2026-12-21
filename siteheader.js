@@ -35,7 +35,7 @@
   var hdr=document.createElement('header'); hdr.className='fb-hdr';
   hdr.innerHTML='<div class="in">'
     +'<a class="brand" href="/"><img src="/logo.png?v=20261021" alt="Free BizDoc"></a>'
-    +'<nav class="nav"><a href="/invoice">書類を作成</a><a href="/blog">お役立ち</a><a href="/pricing">料金・PRO</a></nav>'
+    +'<nav class="nav"><a href="/invoice">書類を作成</a><a href="/tools">無料ツール</a><a href="/blog">お役立ち</a><a href="/pricing">料金・PRO</a></nav>'
     +'<a class="fb-kct" href="/kakutei/aoiro" title="確定申告 青色申告決算書を無料作成"><span class="dot"></span>確定申告<b>青色決算書</b><span class="nw">NEW</span></a>'
     +'<span class="sp"></span>'
     +'<a class="lang-sw" href="/en/?lang=en" lang="en" title="English version">English</a>'

@@ -44,7 +44,7 @@ jobs:
           # .assetsignore は Pages への直接アップロードでは効かないため、除外したコピーを作ってそこからデプロイする
           rm -rf /tmp/site && cp -a . /tmp/site && cd /tmp/site
           rm -rf .git .github scripts node_modules blog/_drafts en/blog/_drafts blog/img-src
-          rm -f .assetsignore .gitignore .dev.vars .env build-site.py build-en.py build-en-blog.py build-segments.py \
+          rm -f .assetsignore .gitignore .dev.vars .env build-*.py \
                 index.new.html index.newlp.html blog/publish-state.json blog/publish-state-en.json \
                 publish-result.json publish-result-en.json logo.orig.png _sample-invoice.html
           find . -type f \( -name '*.sql' -o -name '*.md' -o -name '*.bak' -o -name '*.add' -o -name '*.zip' -o -name '*.csv' -o -name '*.bak-*' \) -delete
@@ -71,7 +71,7 @@ jobs:
             if(f==="llms.txt"||f==="sitemap.xml"){ continue; }       // ページではない
             else if(m=f.match(/^blog\/([a-z0-9-]+)\.html$/)) urls.add(base+"blog/"+m[1]);
             else if(m=f.match(/^en\/(.+)\.html$/)) urls.add(base+"en/"+m[1]);                 // en配下（記事・ツール・国別）
-            else if(m=f.match(/^(invoice|quote|receipt|delivery|purchase-order|rirekisho)\/([a-z0-9-]+)\.html$/)) urls.add(base+m[1]+"/"+m[2]); // 業種別LP・サブディレクトリ各種
+            else if(m=f.match(/^(invoice|quote|receipt|delivery|purchase-order|rirekisho|tools)\/([a-z0-9-]+)\.html$/)) urls.add(base+m[1]+"/"+m[2]); // 業種別LP・ツール・サブディレクトリ各種
             else if(m=f.match(/^([a-z0-9-]+)\.html$/)){ const b=m[1]; if(!skipRoot.has(b)&&!b.startsWith("google")) urls.add(base+b); }
           }
           const list=[...urls];
