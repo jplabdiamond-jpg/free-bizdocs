@@ -133,7 +133,7 @@ priority,category,title,slug,tool_page,status
 132,見積書,見積書の備考・条件欄の書き方｜追加費用や納期の明記,quote-conditions-field,/quote,済
 133,発注書,発注の取消・変更の進め方｜発注書を出した後の対応,purchase-order-cancel,/purchase-order,済
 134,請求書,請求書の源泉徴収税の書き方｜報酬から差し引く計算と記載例,invoice-withholding,/invoice,済
-135,請求書,請求書で値引きを表示する書き方｜割引・端数調整の記載例,invoice-discount,/invoice,未
+135,請求書,請求書で値引きを表示する書き方｜割引・端数調整の記載例,invoice-discount,/invoice,済
 136,送付状,請求書の送付状の書き方｜そのまま使える例文テンプレ,soufu-invoice,/soufu,未
 137,送付状,見積書の送付状の書き方｜そのまま使える例文テンプレ,soufu-quote,/soufu,未
 138,送付状,送付状をメールで送る場合の書き方｜添え状との使い分け,soufu-email,/soufu,未
