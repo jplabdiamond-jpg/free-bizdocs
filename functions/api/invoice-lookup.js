@@ -47,7 +47,12 @@ async function fetchChunk(appId, numbers) {
   let res;
   try { res = await fetch(url, { headers: { Accept: 'application/json' } }); }
   catch (e) { return { error: 'nta_unreachable' }; }
-  if (!res.ok) return { error: 'nta_http_' + res.status };
+  if (!res.ok) {
+    // 国税庁側のエラー本文（errors[].code など）を短く返す。アプリケーションIDは含まれない。
+    let detail = '';
+    try { detail = (await res.text()).split(appId).join('***').replace(/\s+/g, ' ').slice(0, 300); } catch (e) {}
+    return { error: 'nta_http_' + res.status, detail };
+  }
   let data;
   try { data = await res.json(); } catch (e) { return { error: 'nta_bad_json' }; }
   const list = Array.isArray(data && data.announcement) ? data.announcement : [];
@@ -62,7 +67,7 @@ export async function onRequestGet(context) {
   if (!env || !env.NTA_APP_ID) return json({ pending: true }, 501);
 
   const r = await fetchChunk(env.NTA_APP_ID, [n]);
-  if (r.error) return json({ error: r.error }, 502);
+  if (r.error) return json({ error: r.error, detail: r.detail || '' });
   const row = r.rows[0];
   if (!row) return json({ registered: false });
   return json({
@@ -103,7 +108,7 @@ export async function onRequestPost(context) {
   let lastUpdateDate = '';
   for (let i = 0; i < valid.length; i += PER_REQUEST) {
     const r = await fetchChunk(env.NTA_APP_ID, valid.slice(i, i + PER_REQUEST));
-    if (r.error) return json({ error: r.error }, 502);
+    if (r.error) return json({ error: r.error, detail: r.detail || '' });
     rows = rows.concat(r.rows);
     if (r.lastUpdateDate) lastUpdateDate = r.lastUpdateDate;
   }
