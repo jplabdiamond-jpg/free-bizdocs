@@ -20,7 +20,8 @@ JSZIP = '<script src="/vendor/jszip-3.10.1.min.js"></script>'
 XLSXJS = '<script src="/vendor/xlsx-0.18.5.full.min.js"></script>'
 
 SAFE = ('<p class="ftsafe"><span class="dot"></span>'
-        'ファイルはこの端末の中だけで処理します。サーバーへの送信・保存は一切ありません</p>')
+        'ファイルはこの端末の中だけで処理します。サーバーへの送信・保存は一切ありません'
+        '<a href="/no-upload" style="color:inherit;text-decoration:underline;margin-left:8px;font-weight:700">仕組み</a></p>')
 
 UPICON = ('<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
           'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -521,7 +522,7 @@ def page(t):
   <a class="wordmark" href="/tools" style="color:#fff">無料ビジネスツール<small style="color:rgba(255,255,255,.5)">by Free BizDoc</small></a>
   <div class="links">''' + ''.join(
         '<a href="/tools/' + s + '">' + n + '</a>' for s, n in NAVLINKS
-    ) + '''<a href="/tools">計算ツール</a><a href="/">Free BizDoc</a><a href="/privacy">プライバシーポリシー</a></div>
+    ) + '''<a href="/tools">計算ツール</a><a href="/no-upload">アップロードしない仕組み</a><a href="/">Free BizDoc</a><a href="/privacy">プライバシーポリシー</a></div>
   <p class="dis">ファイルはお使いのブラウザ内でのみ処理され、サーバーへ送信・保存されることはありません。処理できるファイルの大きさは端末の性能に依存します。© 2026 Free BizDoc</p>
 </div></footer>
 ''' + scripts + '''

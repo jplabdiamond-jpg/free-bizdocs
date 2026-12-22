@@ -102,6 +102,17 @@ jobs:
             git push origin HEAD:main
           fi
 
+      - name: Post to X
+        if: steps.res.outputs.published == 'yes'
+        continue-on-error: true
+        env:
+          SLUGS: ${{ steps.res.outputs.slugs }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: node scripts/post-x.mjs
+
       - name: IndexNow ping
         if: steps.res.outputs.any == 'yes'
         run: |

@@ -12,6 +12,7 @@
 - 自動計算：消費税を税率別に集計、源泉徴収税も自動計算
 - 日本語PDF：日本語フォントを埋め込み、文字化けなく生成
 - データは非保存：入力した書類内容はサーバーに保存しない（自社情報のみブラウザに保存）
+- アップロードなし：PDF・画像・CSVの処理もすべてブラウザ内で完結し、ファイルの中身をサーバーへ送らない（[仕組みと確認方法](https://free-bizdocs.com/no-upload)）
 
 ## 作成できる書類（無料・登録不要）
 
@@ -27,6 +28,20 @@
 - [志望動機書](https://free-bizdocs.com/shiboudouki)：応募先・志望動機をPDFに
 - [エントリーシート](https://free-bizdocs.com/entrysheet)：自己PR・ガクチカ・志望動機
 - [スキルシート](https://free-bizdocs.com/skillsheet)：IT・エンジニア向け技術経歴
+
+## ファイル処理ツール（無料・登録不要・アップロードなし）
+
+すべてブラウザ内で処理し、ファイルの中身をサーバーへ送信しません。
+
+- [PDF結合](https://free-bizdocs.com/tools/pdf-merge)：複数のPDFを並べ替えて1つに、ページ数・容量の制限なし
+- [PDFの分割・ページ編集](https://free-bizdocs.com/tools/pdf-split)：ページの抽出・削除・並べ替え・回転、1ページずつの分割
+- [PDFに押印・署名](https://free-bizdocs.com/tools/pdf-stamp)：電子印鑑や手書き署名を任意の位置・大きさで配置
+- [PDF→画像変換](https://free-bizdocs.com/tools/pdf-to-image)：各ページをJPG・PNGに、解像度を指定可能
+- [画像→PDF変換](https://free-bizdocs.com/tools/image-to-pdf)：写真やスキャン画像をA4などのPDFにまとめる
+- [画像の変換・圧縮](https://free-bizdocs.com/tools/image-convert)：JPG・PNG・WebPの相互変換とリサイズ
+- [CSV⇄Excel変換](https://free-bizdocs.com/tools/csv-excel)：Shift_JIS自動判別、文字化けしないBOM付きUTF-8で出力
+- [電子印鑑ジェネレータ](https://free-bizdocs.com/inkan)：丸印・角印・認印を透過PNGで作成
+- [ビジネス計算ツール](https://free-bizdocs.com/tools)：源泉徴収・消費税・収入印紙・支払期日・日割り・インボイス番号チェック
 
 ## 業種別の見積書・請求書テンプレート
 - [業種別の見積書（建設・リフォーム・Web制作ほか）](https://free-bizdocs.com/quote/industries)

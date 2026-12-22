@@ -1,0 +1,53 @@
+name: post-to-x
+
+# 手動でXへ投稿する。記事の自動投稿は auto-publish.yml 側が担当。
+# お知らせ・ツール紹介など、記事以外を投稿したいときに使う。
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: '投稿する本文（URLは下の url に分けて入れる）'
+        required: false
+      url:
+        description: '本文の末尾に付けるURL'
+        required: false
+      slugs:
+        description: '記事スラッグ（スペース区切り）。text の代わりに使うと記事の体裁で投稿する'
+        required: false
+      dry_run:
+        description: 'true にすると投稿せず本文だけ確認する'
+        default: 'true'
+        required: false
+
+concurrency:
+  group: post-to-x
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Post
+        env:
+          X_TEXT: ${{ github.event.inputs.text }}
+          X_URL: ${{ github.event.inputs.url }}
+          SLUGS: ${{ github.event.inputs.slugs }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '' }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: node scripts/post-x.mjs | tee -a "$GITHUB_STEP_SUMMARY"
