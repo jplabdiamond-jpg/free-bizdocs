@@ -31,7 +31,7 @@
 - カテゴリ: Invoicing / PDF tools / Productivity / Privacy
 
 ## Product Hunt（https://www.producthunt.com/ → Submit）
-- Tagline（60字以内）: Japanese business docs & PDF tools that never upload your files
+- Tagline（60字以内）: Business docs & PDF tools that never upload your files
 - Description:
   Free BizDoc makes Japanese invoices, quotes and receipts (インボイス-ready, withholding tax auto-calculated), lets you stamp a digital hanko onto PDFs, merge/split PDFs and convert images or CSV, and checks invoice registration numbers against the National Tax Agency — all in the browser. File contents never leave your device; you can test it by turning Wi-Fi off. No sign-up. Paid plan only if you want to save documents and track clients and payments.
 - 最初のコメント案: なぜ「送らない」にしたか（社外秘・個人情報の書類を扱う個人事業主向け）と、通信を切るテストの紹介。
