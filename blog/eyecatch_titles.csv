@@ -134,6 +134,9 @@ priority,category,title,slug,tool_page,status
 133,発注書,発注の取消・変更の進め方｜発注書を出した後の対応,purchase-order-cancel,/purchase-order,済
 134,請求書,請求書の源泉徴収税の書き方｜報酬から差し引く計算と記載例,invoice-withholding,/invoice,済
 135,請求書,請求書で値引きを表示する書き方｜割引・端数調整の記載例,invoice-discount,/invoice,済
+163,PDF・ファイル,PDFをアップロードせずに結合・分割する方法｜社外秘の書類を外部に出さない,pdf-no-upload,/tools/pdf-merge,未
+164,PDF・ファイル,CSVをExcelで開くと文字化けする原因と直し方｜UTF-8とShift_JIS,csv-mojibake,/tools/csv-excel,未
+159,電子印鑑,PDFに電子印鑑を押す方法｜無料でできる手順,inkan-pdf-stamp,/tools/pdf-stamp,未
 136,送付状,請求書の送付状の書き方｜そのまま使える例文テンプレ,soufu-invoice,/soufu,未
 137,送付状,見積書の送付状の書き方｜そのまま使える例文テンプレ,soufu-quote,/soufu,未
 138,送付状,送付状をメールで送る場合の書き方｜添え状との使い分け,soufu-email,/soufu,未
@@ -157,7 +160,6 @@ priority,category,title,slug,tool_page,status
 156,職務経歴書,ITエンジニアの職務経歴書の書き方｜スキルと開発実績の示し方,shokumu-it,/shokumu,未
 157,職務経歴書,販売・接客職の職務経歴書の書き方｜数字で示す実績例,shokumu-hanbai,/shokumu,未
 158,電子印鑑,会社設立で必要な印鑑4種類｜実印・銀行印・角印・ゴム印,inkan-company-4,/inkan,未
-159,電子印鑑,PDFに電子印鑑を押す方法｜無料でできる手順,inkan-pdf-stamp,/inkan,未
 160,退職,退職届の提出先と出し方｜手渡しできないときの対処法,taishoku-teishutsu,/taishoku,未
 161,退職,退職後の失業保険の手続き｜ハローワークでの流れと必要書類,taishoku-shitsugyo-hoken,/taishoku,未
 162,転職・就活,未経験職種への志望動機の書き方｜伝わる構成と例文,shiboudouki-mikeiken,/shiboudouki,未

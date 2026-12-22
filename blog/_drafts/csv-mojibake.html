@@ -1,0 +1,104 @@
+<!--CARD tag=PDF・ファイル | h2=CSVがExcelで文字化けする原因と直し方 | desc=「縺」が並ぶ文字化けの原因はBOMの有無。ダブルクリックで開けるCSVの作り方と、一部の文字だけ化けるときの対処を解説。 | emph=文字化け | emphcolor=#ff5a78 | en=Fix garbled CSV in Excel-->
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSVをExcelで開くと文字化けする原因と直し方｜UTF-8とShift_JIS｜Free BizDoc</title>
+<meta name="description" content="CSVをExcelで開くと「縺」などの読めない文字が並ぶ原因と直し方を解説。UTF-8とShift_JIS、BOMの役割、Excelで文字コードを指定して取り込む手順、一部の文字だけ化ける環境依存文字への対処までまとめました。">
+<link rel="canonical" href="https://free-bizdocs.com/blog/csv-mojibake">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/landing.css?v=20261016c">
+<style>
+.bgwrap{max-width:860px;margin:0 auto;padding:28px 20px 0}
+.bc{font-size:12.5px;color:var(--faint);margin-bottom:6px}.bc a{color:var(--mut);text-decoration:none}.bc a:hover{text-decoration:underline}
+.art{max-width:720px;margin:0 auto;padding:4px 20px 50px}
+.art h1{font-size:clamp(23px,4vw,33px);font-weight:900;line-height:1.35;letter-spacing:-.01em;margin:0 0 14px}
+.art .eyecatch{margin:0 0 20px}.art .eyecatch img{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 10px 30px -12px rgba(19,38,59,.4)}
+.art .meta{font-size:13px;color:var(--faint);margin:0 0 26px}
+.art .lead{font-size:16px;line-height:1.9;color:#2b3a4b;margin:0 0 22px}
+.art h2{font-size:clamp(19px,3vw,23px);font-weight:900;margin:38px 0 12px;padding-top:14px;border-top:2px solid var(--ac-s)}
+.art h3{font-size:16.5px;font-weight:800;margin:24px 0 8px}
+.art p{font-size:15.5px;line-height:1.95;color:#243;margin:0 0 16px}
+.art ul,.art ol{font-size:15.5px;line-height:1.9;color:#243;margin:0 0 16px;padding-left:1.5em}
+.art li{margin-bottom:6px}
+.art .callout{background:var(--soft,#f4f8ff);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:10px;padding:14px 16px;margin:0 0 18px;font-size:14.5px;line-height:1.8}
+.art table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}
+.art th,.art td{border:1px solid var(--bd);padding:8px 10px;text-align:left}
+.art th{background:var(--surf2,#f7fafe);font-weight:700}
+.art .cta{display:block;background:linear-gradient(120deg,#1766e6,#2f8cf0 60%,#36b0f0);color:#fff;text-decoration:none;text-align:center;font-weight:800;font-size:16px;padding:16px;border-radius:12px;margin:26px 0;box-shadow:0 8px 22px -6px rgba(23,102,230,.5)}
+.art .note{font-size:12.5px;color:var(--faint);margin-top:28px;border-top:1px solid var(--bd);padding-top:14px;line-height:1.7}
+.art .rel{margin-top:14px}.art .rel b{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.art .rel a{display:inline-block;margin:0 12px 8px 0;font-size:13.5px;color:var(--ac)}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="PDFに電子印鑑を押す方法｜無料でできる手順｜Free BizDoc">
+<meta property="og:description" content="PDFに電子印鑑を押す手順を解説。透過PNGの印影の作り方、PDFへの貼り方3通り、位置とサイズ、うまくいかないときの対処まで。">
+<meta property="og:url" content="https://free-bizdocs.com/blog/csv-mojibake">
+<meta property="og:image" content="https://free-bizdocs.com/blog/img/inkan-pdf-stamp.webp">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1440">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://free-bizdocs.com/blog/img/inkan-pdf-stamp.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PDFに電子印鑑を押す方法｜無料でできる手順","description":"PDFに電子印鑑を押す手順を解説。透過PNGの印影の作り方、PDFへの貼り方3通り、位置とサイズ、うまくいかないときの対処まで。","image":"https://free-bizdocs.com/blog/img/inkan-pdf-stamp.webp","author":{"@type":"Organization","name":"Free BizDoc 編集部","url":"https://free-bizdocs.com/about"},"publisher":{"@type":"Organization","name":"Free BizDoc","url":"https://free-bizdocs.com/","logo":{"@type":"ImageObject","url":"https://free-bizdocs.com/logo.png","width":471,"height":90}},"datePublished":"__PUBDATE__","dateModified":"__PUBDATE__","mainEntityOfPage":"https://free-bizdocs.com/blog/csv-mojibake"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://free-bizdocs.com/"},{"@type":"ListItem","position":2,"name":"お役立ち","item":"https://free-bizdocs.com/blog"},{"@type":"ListItem","position":3,"name":"PDFに電子印鑑を押す方法","item":"https://free-bizdocs.com/blog/csv-mojibake"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"PDFに電子印鑑を押すのに有料ソフトは必要ですか？","acceptedAnswer":{"@type":"Answer","text":"必須ではありません。印影は無料ツールで透過PNGとして作れ、自分で作る書類ならWordやExcelで貼ってからPDF保存すれば済みます。完成済みのPDFに貼る場合は、画像を置ける機能のあるPDFソフトが必要です。"}},{"@type":"Question","name":"印影の周りが白くなってしまいます。","acceptedAnswer":{"@type":"Answer","text":"画像が透過PNGになっていないのが原因です。JPEG形式や白背景で作った画像は、文字に重ねると白い四角が出ます。背景が透明なPNGで作り直してください。"}},{"@type":"Question","name":"PDFに押した電子印鑑に法的な効力はありますか？","acceptedAnswer":{"@type":"Answer","text":"画像の印影は、書類を発行・確認したことを示す体裁としては広く使われていますが、本人が押したことの証明力は高くありません。請求書や見積書には一般に問題なく使えますが、重要な契約では電子署名などを検討してください。"}}]}</script>
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="brand" href="/"><img src="/logo.png" alt="Free BizDocs" style="height:30px;width:auto;display:block"></a><span class="sp"></span><nav class="nav"><a href="/invoice">請求書ほか</a><a href="/rirekisho">履歴書</a><a href="/blog">お役立ち</a><a href="/pricing">料金・PRO</a></nav></div></header>
+<div class="bgwrap"><nav class="bc"><a href="/">ホーム</a> › <a href="/blog">お役立ち</a> › CSVをExcelで開くと文字化けする原因と直し方</nav></div>
+<article class="art">
+<h1>CSVをExcelで開くと文字化けする原因と直し方｜UTF-8とShift_JIS</h1>
+<figure class="eyecatch"><img src="/blog/img/csv-mojibake.webp" alt="CSVをExcelで開くと文字化けする原因と直し方｜UTF-8とShift_JIS" width="1200" height="675" loading="eager"></figure>
+<p class="meta">更新日：__PUBDATE_JP__ ・ <a href="/about">Free BizDoc 編集部</a>（<a href="/about">編集方針</a>）</p>
+<p class="lead">業務システムから出したCSVをExcelで開いたら「<strong>縺</strong>」のような読めない文字が並んだ——経理や事務でよく起きるトラブルです。原因はファイルが壊れたのではなく、<strong>Excelが文字コードを取り違えている</strong>だけ。仕組みが分かれば数分で直せます。</p>
+<nav class="toc" aria-label="目次" style="border:1px solid #e6ecf3;border-radius:12px;padding:14px 18px;margin:0 0 24px;background:#fbfdff"><p style="font-weight:800;margin:0 0 8px;color:#48607a;font-size:14px">目次</p><ol style="margin:0;padding-left:1.3em;line-height:1.9;color:#2b3a4b"><li><a href="#s0">なぜ文字化けするのか</a></li><li><a href="#s1">症状で原因を見分ける</a></li><li><a href="#s2">直し方1：文字コードを指定して取り込む</a></li><li><a href="#s3">直し方2：BOM付きUTF-8に変換する</a></li><li><a href="#s4">一部の文字だけ化けるとき</a></li><li><a href="#s5">文字化け以外のよくある崩れ</a></li><li><a href="#s6">再発させないために</a></li></ol></nav>
+
+<h2 id="s0">なぜ文字化けするのか</h2>
+<p>文字化けのほとんどは、<strong>ファイルの文字コードと、Excelが想定した文字コードが食い違っている</strong>ことで起きます。</p><p>日本語をコンピュータで扱う方式には、主に次の2つがあります。</p><ul><li><strong>UTF-8</strong>：世界中の文字を扱える現在の標準。Webシステムやクラウドサービスの出力はほぼこれ</li><li><strong>Shift_JIS</strong>：日本で古くから使われてきた方式。Windowsの既定として長く使われてきた</li></ul><p>CSVファイルには「私はUTF-8です」と名乗る仕組みが、原則としてありません。そのためExcelは自分で推測するしかなく、日本語環境ではShift_JISとして読もうとします。UTF-8のファイルをShift_JISとして読むと、1文字が別の文字の並びに化け、「縺」「繧」「蠎」といった文字が大量に現れます。</p><div class="callout"><strong>BOMという目印</strong><br>UTF-8のファイルの先頭に、目に見えない数バイトの目印を付けることができます。これを<strong>BOM（Byte Order Mark）</strong>といいます。BOMが付いていると、Excelは推測せずに「このファイルはUTF-8だ」と判断できます。<strong>文字化けするかしないかは、多くの場合このBOMの有無で決まります。</strong></div><p>Googleスプレッドシートから書き出したCSVがExcelで化けやすいのは、BOMなしのUTF-8で出力されるためです。ファイルが壊れているわけではありません。</p>
+
+<h2 id="s1">症状で原因を見分ける</h2>
+<p>直し方を選ぶ前に、どちらの症状かを確認してください。対処がまったく違います。</p><table><tr><th>症状</th><th>原因</th><th>対処</th></tr><tr><td>全体が「縺」「繧」などに化けている</td><td>文字コードの不一致</td><td>下の「直し方1」「直し方2」</td></tr><tr><td>一部の文字だけ「?」や別の記号になる</td><td>環境依存文字</td><td>「一部の文字だけ化けるとき」へ</td></tr><tr><td>メモ帳で開いても読めない</td><td>ファイル自体が壊れている可能性</td><td>送り主に再送を依頼する</td></tr></table><p>判断に迷ったら、まず<strong>メモ帳などのテキストエディタで開いてみる</strong>のが早道です。そこで正しく読めるならファイルは無事で、Excelの読み込み方だけの問題です。</p>
+
+<h2 id="s2">直し方1：文字コードを指定して取り込む</h2>
+<p>ファイルに手を加えず、Excel側で正しく読み込む方法です。元ファイルを変更できない場合に向いています。</p><ol><li>Excelで<strong>空のブック</strong>を開く（化けたファイルは閉じる）</li><li>［データ］タブ →［テキストまたはCSVから］を選ぶ</li><li>対象のCSVを選ぶ</li><li>プレビュー画面の［ファイル元］（ファイルの起源）で<strong>「65001: Unicode (UTF-8)」</strong>を選ぶ</li><li>文字が正しく表示されたのを確認して［読み込み］</li></ol><p>この手順はPower Queryという機能を使っており、Excel 2019以降とMicrosoft 365で利用できます。それより前のバージョンでは、次の方法をお使いください。</p>
+
+<h2 id="s3">直し方2：BOM付きUTF-8に変換する</h2>
+<p>ファイル自体を、Excelがダブルクリックで開ける形に直す方法です。同じファイルを何度も開く場合や、他の人にも渡す場合はこちらが確実です。</p><h3>テキストエディタで保存し直す</h3><ol><li>CSVをメモ帳などのテキストエディタで開く（ここで読めれば中身は無事）</li><li>［ファイル］→［名前を付けて保存］</li><li>文字コード（エンコード）で<strong>「UTF-8（BOM付き）」</strong>を選ぶ</li><li>拡張子を .csv のまま保存する</li></ol><h3>Excelの「CSV UTF-8」形式で保存し直す</h3><p>元のファイルがとりあえず開ける状態なら、［名前を付けて保存］でファイル形式に<strong>「CSV UTF-8（コンマ区切り）」</strong>を選ぶだけでも、BOM付きUTF-8で書き出されます。</p><h3>変換ツールを使う</h3><p>Free BizDoc の<a href="/tools/csv-excel">CSV⇄Excel変換</a>は、読み込んだCSVの文字コードを自動で判定し、どちらとして読んだかを画面に表示します。画面上で中身を確認してから、BOM付きUTF-8のCSVやExcel形式（.xlsx）に変換できます。処理はブラウザ内で完結するため、ファイルがサーバーに送信されることはありません。</p><div class="callout"><strong>やっても直らないこと</strong><br>・<strong>フォントを変える</strong>：文字コードが原因の化けは直りません<br>・<strong>Excelの既定動作をレジストリで変える</strong>：他のShift_JISのファイルが逆に化けるようになるため、実務では避けてください</div>
+
+<h2 id="s4">一部の文字だけ化けるとき</h2>
+<p>ファイル全体ではなく、特定の文字だけが「?」や別の記号になる場合、原因は文字コードの不一致ではなく<strong>環境依存文字（機種依存文字）</strong>です。</p><table><tr><th>種類</th><th>例</th><th>置き換え例</th></tr><tr><td>丸数字</td><td>①②③</td><td>(1)(2)(3)</td></tr><tr><td>ローマ数字</td><td>ⅠⅡⅢ</td><td>I II III（半角英字）</td></tr><tr><td>単位記号</td><td>㍑ ㌧ ㎡</td><td>リットル トン m2</td></tr><tr><td>省略記号</td><td>№ ℡ ㈱</td><td>No. TEL 株式会社</td></tr></table><p>これらはUTF-8では表現できても、Shift_JISに変換する過程で対応する文字がなく「?」に置き換わります。取引先とCSVをやり取りする前に、<strong>社名や住所に㈱や①が混ざっていないか</strong>を確認しておくと事故が減ります。</p>
+
+<h2 id="s5">文字化け以外のよくある崩れ</h2>
+<p>CSVをExcelで開いたときの困りごとは、文字化けだけではありません。いずれもExcelが「親切に」解釈してしまうことが原因です。</p><table><tr><th>症状</th><th>原因</th><th>対処</th></tr><tr><td>「0001」が「1」になる</td><td>数値として解釈された</td><td>取り込み時に列の形式を「文字列」に指定する</td></tr><tr><td>日付が「月/日/年」や別の日付になる</td><td>日付として自動変換された</td><td>同じく列の形式を「文字列」に指定する</td></tr><tr><td>電話番号の先頭の0が消える</td><td>数値として解釈された</td><td>同上</td></tr><tr><td>セル内改行で行がずれる</td><td>引用符の扱いの差</td><td>［テキストまたはCSVから］で取り込む</td></tr></table><p>いずれも、ダブルクリックで開かず<strong>［データ］→［テキストまたはCSVから］で取り込み、列の形式を指定する</strong>ことで防げます。請求書番号や取引先コードのような「数字だが計算しない値」は、必ず文字列として読み込んでください。</p>
+
+<h2 id="s6">再発させないために</h2>
+<ul><li><strong>渡すときはBOM付きUTF-8で</strong>：Excelでも他システムでも開けるため、いちばん事故が少ない形式です</li><li><strong>社内で形式を決めておく</strong>：「CSVはBOM付きUTF-8」と取り決めておくと、やり取りのたびに悩まずに済みます</li><li><strong>システムからの出力設定を見直す</strong>：出力時に文字コードを選べるシステムなら、UTF-8（BOM付き）を既定にしておきます</li><li><strong>環境依存文字を使わない</strong>：社名の「㈱」は「株式会社」と書くだけで、多くのトラブルが消えます</li><li><strong>相手の環境を確認する</strong>：古い業務システムではShift_JISしか受け付けないこともあります。その場合はExcelで開いてから「CSV（コンマ区切り）」で保存し直すとShift_JISで書き出せます</li></ul>
+<h2>文字化けしないCSVに変換する</h2>
+<p>Free BizDoc のCSV⇄Excel変換なら、文字コードを自動で判定し、Excelでそのまま開けるBOM付きUTF-8のCSVやExcel形式に変換できます。登録不要・無料で、ファイルはブラウザ内だけで処理されます。</p>
+<a class="cta" href="/tools/csv-excel">CSVを変換する（登録不要・無料）</a>
+
+<h2>よくある質問</h2>
+<h3>BOM付きとBOMなし、どちらで保存すべきですか？</h3>
+<p>Excelで開く予定があるならBOM付きUTF-8が無難です。ダブルクリックでそのまま正しく開けます。一方、業務システムやプログラムに読み込ませる場合は、BOMが余計な文字として扱われることがあるため、BOMなしが指定されることがあります。渡す相手がどちらを想定しているかで選んでください。</p>
+<h3>Shift_JISで保存することはできますか？</h3>
+<p>Excelで開いたあと、［名前を付けて保存］でファイル形式に「CSV（コンマ区切り）」を選ぶと、日本語環境ではShift_JISで書き出されます。ただしShift_JISで表現できない文字（絵文字、一部の異体字、環境依存文字）は「?」に置き換わるため、対象のデータがShift_JISで表せる範囲かを先に確認してください。</p>
+<h3>Macでも同じ方法で直せますか？</h3>
+<p>考え方は同じです。Macのテキストエディットや各種エディタでUTF-8（BOM付き）として保存し直せば、Mac版Excelでもそのまま開けます。ブラウザで使える変換ツールであれば、WindowsとMacのどちらでも同じ手順で変換できます。</p>
+<h3>文字化けしたまま保存してしまいました。元に戻せますか？</h3>
+<p>化けた状態で上書き保存してしまうと、多くの場合は元の文字を復元できません。元のファイルが残っていれば、そちらから読み込み直してください。残っていない場合は、送り主に再送を依頼するのが確実です。作業前に元ファイルのコピーを取っておくと、この事故を防げます。</p>
+
+<div class="rel"><b>関連ツール・記事</b><a href="/tools/csv-excel">CSV⇄Excel変換</a><a href="/tools/templates">無料テンプレート</a><a href="/invoice">請求書を無料で作成</a><a href="/blog/invoice-digitization">請求書を電子化する方法</a></div>
+<p class="note">本記事は一般的な実務の解説です。最終的なご判断は必要に応じて専門家にご確認ください。</p>
+</article>
+<footer class="ft"><div class="in">
+  <div class="row"><a class="brand" href="/" style="display:inline-flex"><span class="mk">書</span><span class="nm" style="color:#fff"><b class="bn">Free BizDoc</b><em class="sb">無料ビジネス書類メーカー</em></span></a></div>
+  <div class="row"><a href="/invoice">請求書</a> ・ <a href="/quote">見積書</a> ・ <a href="/delivery">納品書</a> ・ <a href="/purchase-order">発注書</a> ・ <a href="/receipt">領収書</a> ・ <a href="/rirekisho">履歴書</a> ・ <a href="/shokumu">職務経歴書</a> ・ <a href="/soufu">送付状</a> ・ <a href="/taishoku">退職届</a></div>
+  <div class="row"><a href="/blog">お役立ち記事</a> ・ <a href="/feedback">ご意見・ご要望</a> ・ <a href="/contact">お問い合わせ</a> ・ <a href="/tokushoho">特定商取引法に基づく表記</a> ・ <a href="/privacy">プライバシーポリシー</a></div>
+  <div class="row" style="color:#8097ad">© 2026 Free BizDoc</div>
+</div></footer>
+<script src="/siteheader.js?v=20261019en"></script>
+</body></html>
