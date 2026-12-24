@@ -41,7 +41,7 @@
 - [画像の変換・圧縮](https://free-bizdocs.com/tools/image-convert)：JPG・PNG・WebPの相互変換とリサイズ
 - [CSV⇄Excel変換](https://free-bizdocs.com/tools/csv-excel)：Shift_JIS自動判別、文字化けしないBOM付きUTF-8で出力
 - [電子印鑑ジェネレータ](https://free-bizdocs.com/inkan)：丸印・角印・認印を透過PNGで作成
-- [ビジネス計算ツール](https://free-bizdocs.com/tools)：源泉徴収・消費税・収入印紙・支払期日・日割り・インボイス番号チェック
+- [ビジネス計算ツール](https://free-bizdocs.com/tools/)：源泉徴収・消費税・収入印紙・支払期日・日割り・インボイス番号チェック
 
 ## 業種別の見積書・請求書テンプレート
 - [業種別の見積書（建設・リフォーム・Web制作ほか）](https://free-bizdocs.com/quote/industries)
@@ -52,18 +52,18 @@
 
 - [請求書とは](https://free-bizdocs.com/blog/invoice-towa)：意味・記載項目・発行のタイミング・インボイスとの関係
 - [請求書と領収書の違い](https://free-bizdocs.com/blog/invoice-vs-receipt)：役割・発行タイミング・税務上の扱い
-- [インボイス制度とは](https://free-bizdocs.com/blog/invoice-seido-towa)：適格請求書の要件・登録番号・経過措置
+- [インボイス制度とは](https://free-bizdocs.com/blog/invoice-system-basics)：適格請求書の要件・登録番号・経過措置
 - [見積書とは](https://free-bizdocs.com/blog/quote-towa)：意味・記載項目・有効期限・請求書への変換
-- [納品書とは](https://free-bizdocs.com/blog/delivery-towa)：意味・記載項目・請求書／検収書との違い
-- [発注書とは](https://free-bizdocs.com/blog/purchase-order-towa)：意味・記載項目・注文書との違い
+- [納品書とは](https://free-bizdocs.com/blog/delivery-towa)：意味・記載項目・記載例・請求書／受領書／発注書との違い・保存期間
+- [発注書とは](https://free-bizdocs.com/blog/purchase-order-towa)：注文書・注文請書との違い・記載項目・収入印紙・取適法（旧下請法）での明示義務
 - [源泉徴収とは](https://free-bizdocs.com/blog/genzei-towa)：対象の報酬・税率・請求書での書き方
-- [領収書とレシートの違い](https://free-bizdocs.com/blog/receipt-vs-reshiito)：経費精算での扱い・宛名・インボイス
+- [領収書とレシートの違い](https://free-bizdocs.com/blog/receipt-vs-reshi)：経費精算での扱い・宛名・インボイス
 - [見積書と請求書の違い](https://free-bizdocs.com/blog/quote-vs-invoice)：役割・発行タイミング・取引の流れ
 
 ## お役立ち記事
 
 - [請求書の書き方](https://free-bizdocs.com/blog/invoice-how-to)：記載項目・インボイス・消費税・源泉徴収
-- [領収書の書き方](https://free-bizdocs.com/blog/receipt-how-to)：収入印紙・但し書き・インボイス対応
+- [領収書の書き方](https://free-bizdocs.com/blog/receipt-how-to)：記載例・但し書き・収入印紙・カード払い・インボイス対応・保存期間
 - [退職届と退職願の違い](https://free-bizdocs.com/blog/taishoku-how-to)：書き方・縦書き文例・出すタイミング
 - [履歴書の志望動機の書き方](https://free-bizdocs.com/blog/rirekisho-motivation)：例文とコツ（転職・新卒・アルバイト）
 - [見積書の書き方](https://free-bizdocs.com/blog/quote-how-to)：記載項目・有効期限・消費税・値引き・そのまま請求書に変換
@@ -71,8 +71,19 @@
 - [源泉徴収の計算方法](https://free-bizdocs.com/blog/genzei-keisan)：税率10.21%／20.42%の計算と請求書での書き方
 - [履歴書の学歴・職歴の書き方](https://free-bizdocs.com/blog/rirekisho-gakureki)：どこから書くか・年号・現在に至る・早見表（例文つき）
 - [履歴書の資格・免許の書き方](https://free-bizdocs.com/blog/rirekisho-license)：正式名称の一覧表・運転免許（仮免許・AT限定）・並べ方
-- [見積書の印鑑の押し方](https://free-bizdocs.com/blog/quote-stamp)：角印・電子印鑑の位置とサイズ
+- [見積書の印鑑の押し方](https://free-bizdocs.com/blog/quote-stamp)：押印は必要か・角印と丸印の違い・位置とサイズ・電子印鑑
 - [取引書類の流れ](https://free-bizdocs.com/blog/quote-document-flow)：見積→発注→納品→請求→領収の順番と役割
+- [インボイス対応の請求書・必須6項目](https://free-bizdocs.com/blog/invoice-qualified-items)：適格請求書の記載事項・登録番号・簡易／修正インボイス
+- [請求書の無料テンプレート比較](https://free-bizdocs.com/blog/invoice-free-template)：Excel・PDF・ブラウザ作成の違いと記入例
+- [請求書の送り方マナー](https://free-bizdocs.com/blog/invoice-send-manner)：メール文例・件名・PDFのファイル名・送付状・郵送
+- [領収書の但し書きの書き方](https://free-bizdocs.com/blog/receipt-tadashigaki)：シーン別の例文・「お品代」を避ける理由
+- [履歴書テンプレート（Word・Excel・PDF）](https://free-bizdocs.com/blog/rirekisho-free-template)：厚生労働省様式例・JIS様式例ベースの違い
+- [履歴書は手書きとパソコンどっち？](https://free-bizdocs.com/blog/rirekisho-handwrite-vs-pc)：比較表と判断の目安
+- [アルバイトの履歴書の書き方](https://free-bizdocs.com/blog/rirekisho-arbeit)：項目ごとの記入例・志望動機とシフト希望の例文
+- [履歴書の趣味・特技の書き方](https://free-bizdocs.com/blog/rirekisho-hobby)：ジャンル別の例文・避けたい話題
+- [職務経歴書の書き方](https://free-bizdocs.com/blog/shokumu-how-to)：構成・作成手順・職種別の記入例
+- [職務経歴書の活かせる経験・スキルの書き方](https://free-bizdocs.com/blog/shokumu-skills)：スキルの棚卸しと職種別の例文
+- [お役立ち記事の一覧（カテゴリ別）](https://free-bizdocs.com/blog)：請求書・見積書・領収書・納品書・発注書・履歴書・職務経歴書・退職・印鑑・税金
 
 ## よくある質問
 

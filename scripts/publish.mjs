@@ -105,6 +105,9 @@ function publishOne(pick) {
   }
   // 本文 → blog/
   html = html.replace(/__PUBDATE__/g, today).replace(/__PUBDATE_JP__/g, jdateJP);
+  // 未公開ドラフトへのリンクは公開時点で404になるため、リンクを外して文字だけ残す（2026-12-24）
+  html = html.replace(/<a\s+[^>]*href="(?:https:\/\/free-bizdocs\.com)?\/blog\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/g,
+    (m, s, txt) => (s === slug || fs.existsSync(path.join('blog', s + '.html'))) ? m : txt);
   fs.writeFileSync(path.join('blog', slug + '.html'), html);
   fs.rmSync(path.join(DRAFTS, slug + '.html'));
   // 一覧カード
@@ -132,6 +135,8 @@ for (let k = 0; k < toPublish; k++) {
 if (published.length === 0) { saveState(state); writeResult({ published: false, reason: 'no-ready-article' }); process.exit(0); }
 
 fs.writeFileSync(CSV, [header, ...rows].join('\n') + '\n');
+// カテゴリ別一覧・関連記事・ツールページからのリンクを作り直す（失敗しても公開は止めない）
+try { execSync('python3 scripts/build-internal-links.py', { stdio: 'inherit' }); } catch (e) { console.log('build-internal-links failed:', e.message); }
 state.count += published.length;
 state.lastEpoch = nowEpoch;
 saveState(state);

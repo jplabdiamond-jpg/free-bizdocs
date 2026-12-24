@@ -45,3 +45,4 @@
 /image-convert     /tools/image-convert 301
 /csv-excel         /tools/csv-excel    301
 /csv               /tools/csv-excel    301
+/taishoku/*        /taishoku         301

@@ -98,6 +98,9 @@ function publishOne(slug) {
     tag = g('tag') || tag; h2 = g('h2') || h2; desc = g('desc') || desc;
   }
   htmlDoc = htmlDoc.replace(/__PUBDATE__/g, today).replace(/__PUBDATE_EN__/g, dEN);
+  // Links to EN drafts that are not published yet would 404 (GSC 2026-12): unlink them, keep the text.
+  htmlDoc = htmlDoc.replace(/<a\s+[^>]*href="(?:https:\/\/free-bizdocs\.com)?\/en\/blog\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/g,
+    (m, s, txt) => (s === slug || fs.existsSync(path.join(BLOG_DIR, s + '.html'))) ? m : txt);
   fs.writeFileSync(path.join(BLOG_DIR, slug + '.html'), htmlDoc);
   fs.rmSync(path.join(DRAFTS, slug + '.html'));
   let idx = fs.readFileSync(BLOG_INDEX, 'utf8');

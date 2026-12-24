@@ -188,7 +188,7 @@ h1,h2,h3{font-family:var(--fd);font-weight:800;line-height:1.3;margin:0}p{margin
 <footer class="footer"><div class="container">
   <a class="wordmark" href="/" style="color:#fff">Free BizDoc<small style="color:rgba(255,255,255,.5)">無料ビジネス書類メーカー</small></a>
   <div class="links"><a href="/">トップ</a><a href="/invoice">請求書を作る</a><a href="/pricing">PRO</a><a href="/contact">お問い合わせ</a><a href="https://free-bizdocs.com/tools/templates">無料テンプレート（Excel/PDF）</a>
-      <a href="https://free-bizdocs.com/tools">ビジネス計算ツール（源泉徴収・消費税）</a>
+      <a href="https://free-bizdocs.com/tools/">ビジネス計算ツール（源泉徴収・消費税）</a>
       <a href="/privacy">プライバシーポリシー</a></div>
   <span style="font-size:12px;color:rgba(255,255,255,.5)">© 2026 Free BizDoc</span>
 </div></footer>
@@ -220,7 +220,7 @@ h1,h2,h3{font-family:var(--fd);font-weight:800;line-height:1.3;margin:0}p{margin
     return '<!-- Free BizDoc テキストリンク -->\n'
       +'<a href="'+ORIGIN+'/'+d+utm('text')+'" target="_blank" rel="noopener">'+n+'を無料で作成できるツール（Free BizDoc・登録不要）</a>';
   }
-  function hl(s){return esc(s).replace(/(&lt;\/?)([a-z!-]+)/g,'$1<span class="k">$2</span>').replace(/="([^"]*)"/g,'="<span class="v">$1</span>"');}
+  function hl(s){return esc(s).replace(/(&lt;\/?)([a-z!-]+)/g,'$1<span class="k">$2</span>').replace(/=\x22([^\x22]*)\x22/g,'=\x22<span class=\x22v\x22>$1</span>\x22');} /* \x22 は二重引用符。スラッシュで始まる引用文字列がURLとして誤クロールされるのを防ぐ */
   function render(){
     var s=snippet(); code.innerHTML=hl(s); code.dataset.raw=s;
     if(state.type==='iframe'){ prev.innerHTML='<iframe src="/'+state.doc+'?embed=1'+refQ()+'" title="プレビュー" loading="lazy"></iframe>'; }
