@@ -134,7 +134,7 @@ priority,category,title,slug,tool_page,status
 133,発注書,発注の取消・変更の進め方｜発注書を出した後の対応,purchase-order-cancel,/purchase-order,済
 134,請求書,請求書の源泉徴収税の書き方｜報酬から差し引く計算と記載例,invoice-withholding,/invoice,済
 135,請求書,請求書で値引きを表示する書き方｜割引・端数調整の記載例,invoice-discount,/invoice,済
-163,PDF・ファイル,PDFをアップロードせずに結合・分割する方法｜社外秘の書類を外部に出さない,pdf-no-upload,/tools/pdf-merge,未
+163,PDF・ファイル,PDFをアップロードせずに結合・分割する方法｜社外秘の書類を外部に出さない,pdf-no-upload,/tools/pdf-merge,済
 164,PDF・ファイル,CSVをExcelで開くと文字化けする原因と直し方｜UTF-8とShift_JIS,csv-mojibake,/tools/csv-excel,未
 159,電子印鑑,PDFに電子印鑑を押す方法｜無料でできる手順,inkan-pdf-stamp,/tools/pdf-stamp,未
 136,送付状,請求書の送付状の書き方｜そのまま使える例文テンプレ,soufu-invoice,/soufu,未

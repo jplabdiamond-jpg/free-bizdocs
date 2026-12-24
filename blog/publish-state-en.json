@@ -1,14 +1,12 @@
 {
-  "day": "2026-12-23",
-  "count": 1,
+  "day": "2026-12-24",
+  "count": 0,
   "lastEpoch": 1798002582,
   "slots": [
-    677,
-    803,
-    945
+    616,
+    794,
+    979
   ],
-  "todayCats": [
-    "Quoting"
-  ],
+  "todayCats": [],
   "rot": 3
 }
