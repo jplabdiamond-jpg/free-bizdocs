@@ -421,7 +421,7 @@ def ftnav(active):
 
 
 def page(t):
-    url = SITE + "/tools/" + t["slug"] + "/"
+    url = SITE + "/tools/" + t["slug"]
     faq_ld = {
         "@type": "FAQPage",
         "mainEntity": [
