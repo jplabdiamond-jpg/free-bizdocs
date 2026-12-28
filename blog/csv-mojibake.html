@@ -43,7 +43,7 @@
 <meta property="og:image:height" content="1440">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://free-bizdocs.com/blog/img/inkan-pdf-stamp.webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PDFに電子印鑑を押す方法｜無料でできる手順","description":"PDFに電子印鑑を押す手順を解説。透過PNGの印影の作り方、PDFへの貼り方3通り、位置とサイズ、うまくいかないときの対処まで。","image":"https://free-bizdocs.com/blog/img/inkan-pdf-stamp.webp","author":{"@type":"Organization","name":"Free BizDoc 編集部","url":"https://free-bizdocs.com/about"},"publisher":{"@type":"Organization","name":"Free BizDoc","url":"https://free-bizdocs.com/","logo":{"@type":"ImageObject","url":"https://free-bizdocs.com/logo.png","width":471,"height":90}},"datePublished":"__PUBDATE__","dateModified":"__PUBDATE__","mainEntityOfPage":"https://free-bizdocs.com/blog/csv-mojibake"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PDFに電子印鑑を押す方法｜無料でできる手順","description":"PDFに電子印鑑を押す手順を解説。透過PNGの印影の作り方、PDFへの貼り方3通り、位置とサイズ、うまくいかないときの対処まで。","image":"https://free-bizdocs.com/blog/img/inkan-pdf-stamp.webp","author":{"@type":"Organization","name":"Free BizDoc 編集部","url":"https://free-bizdocs.com/about"},"publisher":{"@type":"Organization","name":"Free BizDoc","url":"https://free-bizdocs.com/","logo":{"@type":"ImageObject","url":"https://free-bizdocs.com/logo.png","width":471,"height":90}},"datePublished":"2026-12-28","dateModified":"2026-12-28","mainEntityOfPage":"https://free-bizdocs.com/blog/csv-mojibake"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://free-bizdocs.com/"},{"@type":"ListItem","position":2,"name":"お役立ち","item":"https://free-bizdocs.com/blog"},{"@type":"ListItem","position":3,"name":"PDFに電子印鑑を押す方法","item":"https://free-bizdocs.com/blog/csv-mojibake"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"PDFに電子印鑑を押すのに有料ソフトは必要ですか？","acceptedAnswer":{"@type":"Answer","text":"必須ではありません。印影は無料ツールで透過PNGとして作れ、自分で作る書類ならWordやExcelで貼ってからPDF保存すれば済みます。完成済みのPDFに貼る場合は、画像を置ける機能のあるPDFソフトが必要です。"}},{"@type":"Question","name":"印影の周りが白くなってしまいます。","acceptedAnswer":{"@type":"Answer","text":"画像が透過PNGになっていないのが原因です。JPEG形式や白背景で作った画像は、文字に重ねると白い四角が出ます。背景が透明なPNGで作り直してください。"}},{"@type":"Question","name":"PDFに押した電子印鑑に法的な効力はありますか？","acceptedAnswer":{"@type":"Answer","text":"画像の印影は、書類を発行・確認したことを示す体裁としては広く使われていますが、本人が押したことの証明力は高くありません。請求書や見積書には一般に問題なく使えますが、重要な契約では電子署名などを検討してください。"}}]}</script>
 </head>
@@ -53,7 +53,7 @@
 <article class="art">
 <h1>CSVをExcelで開くと文字化けする原因と直し方｜UTF-8とShift_JIS</h1>
 <figure class="eyecatch"><img src="/blog/img/csv-mojibake.webp" alt="CSVをExcelで開くと文字化けする原因と直し方｜UTF-8とShift_JIS" width="1200" height="675" loading="eager"></figure>
-<p class="meta">更新日：__PUBDATE_JP__ ・ <a href="/about">Free BizDoc 編集部</a>（<a href="/about">編集方針</a>）</p>
+<p class="meta">更新日：2026年12月28日 ・ <a href="/about">Free BizDoc 編集部</a>（<a href="/about">編集方針</a>）</p>
 <p class="lead">業務システムから出したCSVをExcelで開いたら「<strong>縺</strong>」のような読めない文字が並んだ——経理や事務でよく起きるトラブルです。原因はファイルが壊れたのではなく、<strong>Excelが文字コードを取り違えている</strong>だけ。仕組みが分かれば数分で直せます。</p>
 <nav class="toc" aria-label="目次" style="border:1px solid #e6ecf3;border-radius:12px;padding:14px 18px;margin:0 0 24px;background:#fbfdff"><p style="font-weight:800;margin:0 0 8px;color:#48607a;font-size:14px">目次</p><ol style="margin:0;padding-left:1.3em;line-height:1.9;color:#2b3a4b"><li><a href="#s0">なぜ文字化けするのか</a></li><li><a href="#s1">症状で原因を見分ける</a></li><li><a href="#s2">直し方1：文字コードを指定して取り込む</a></li><li><a href="#s3">直し方2：BOM付きUTF-8に変換する</a></li><li><a href="#s4">一部の文字だけ化けるとき</a></li><li><a href="#s5">文字化け以外のよくある崩れ</a></li><li><a href="#s6">再発させないために</a></li></ol></nav>
 
@@ -92,6 +92,7 @@
 <p>化けた状態で上書き保存してしまうと、多くの場合は元の文字を復元できません。元のファイルが残っていれば、そちらから読み込み直してください。残っていない場合は、送り主に再送を依頼するのが確実です。作業前に元ファイルのコピーを取っておくと、この事故を防げます。</p>
 
 <div class="rel"><b>関連ツール・記事</b><a href="/tools/csv-excel">CSV⇄Excel変換</a><a href="/tools/templates">無料テンプレート</a><a href="/invoice">請求書を無料で作成</a><a href="/blog/invoice-digitization">請求書を電子化する方法</a></div>
+<!--relauto--><div class="rel"><b>その他・便利な使い方のほかの記事</b><a href="/blog/pdf-no-upload">PDFをアップロードせずに結合・分割する</a><a href="/blog/invoice-discount">請求書の値引きの書き方</a><a href="/blog/invoice-withholding">請求書の源泉徴収税の書き方</a><a href="/blog/invoice-multi-tax-rate">複数税率が混在する請求書</a><a href="/blog/invoice-pdf-password">請求書PDFのパスワード</a></div><!--/relauto-->
 <p class="note">本記事は一般的な実務の解説です。最終的なご判断は必要に応じて専門家にご確認ください。</p>
 </article>
 <footer class="ft"><div class="in">
