@@ -46,3 +46,6 @@
 /csv-excel         /tools/csv-excel    301
 /csv               /tools/csv-excel    301
 /taishoku/*        /taishoku         301
+# old calc.free-bizdocs.com URLs land on /tools/*; send the ones with no /tools page to the right place
+/tools/receipt                /receipt                       301
+/tools/templates/files/*      /tools/template-files/:splat   301

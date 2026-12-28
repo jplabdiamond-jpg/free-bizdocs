@@ -211,7 +211,7 @@ SEGMENTS = [
     ("「一式」で見積を出しても問題ないですか？","問題ありません。ただし相手が内訳を求める場合もあるため、材料・労務・諸経費の区分だけでも示しておくと納得を得やすくなります。"),
     ("追加工事はどう扱えばいいですか？","当初見積の範囲外であることを明記し、確定後に別途見積・請求します。概算段階では「概算」と記載しておくと誤解を防げます。"),
   ],
-  "related":[("建設・工事の請求書","/invoice/construction"),("見積書の書き方","/blog/quote-how-to"),("見積書と請求書の違い","/blog/quote-vs-invoice"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("建設・工事の請求書","/invoice/construction"),("見積書の書き方","/blog/quote-how-to"),("見積書と請求書の違い","/blog/quote-vs-invoice"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"reform","name":"リフォーム・内装",
@@ -234,7 +234,7 @@ SEGMENTS = [
     ("解体後に追加費用が出る場合は？","見積段階で追加の可能性を備考に明記し、判明後に改めて見積・請求します。概算箇所は「概算」と記載しておくと安心です。"),
     ("相見積もりで比較されやすくするには？","含む・含まない範囲（養生・廃材処分・諸経費など）を明記し、単価と数量を分けて示すと比較で誤解されにくくなります。"),
   ],
-  "related":[("建設・工事の見積書","/quote/construction"),("見積書の書き方","/blog/quote-how-to"),("値引き・一式の書き方","/blog/quote-discount"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("建設・工事の見積書","/quote/construction"),("見積書の書き方","/blog/quote-how-to"),("値引き・一式の書き方","/blog/quote-discount"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"web-production","name":"Web制作",
@@ -257,7 +257,7 @@ SEGMENTS = [
     ("修正回数はどう書けばいいですか？","各工程の修正回数（例：2回まで）を明記し、超過分は別途費用とします。見積段階で決めておくとトラブルを防げます。"),
     ("保守費も同じ見積に載せられますか？","はい。制作費と分けて、月額の保守運用費を別項目に記載できます。"),
   ],
-  "related":[("エンジニアの請求書","/invoice/engineer"),("見積書の書き方","/blog/quote-how-to"),("取引書類の流れ","/blog/quote-document-flow"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("エンジニアの請求書","/invoice/engineer"),("見積書の書き方","/blog/quote-how-to"),("取引書類の流れ","/blog/quote-document-flow"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"designer","name":"デザイナー",
@@ -280,7 +280,7 @@ SEGMENTS = [
     ("二次利用料はどう扱いますか？","制作費とは別に、利用範囲に応じた二次利用料を見積に記します。用途が広がる場合は別途見積とします。"),
     ("デザイン料に源泉徴収は関係しますか？","見積は税抜・税込の金額提示が中心です。源泉徴収は支払(請求)段階で、支払先が法人等の場合に差し引かれます。"),
   ],
-  "related":[("デザイナーの請求書","/invoice/designer"),("見積書の書き方","/blog/quote-how-to"),("値引き・一式の書き方","/blog/quote-discount"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("デザイナーの請求書","/invoice/designer"),("見積書の書き方","/blog/quote-how-to"),("値引き・一式の書き方","/blog/quote-discount"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"engineer","name":"システム開発",
@@ -303,7 +303,7 @@ SEGMENTS = [
     ("要件が固まっていない段階でも見積を出せますか？","「概算見積」として提示し、要件定義後に確定見積を出す二段階が現実的です。スコープ外は別途見積とします。"),
     ("保守費は開発費と分けるべきですか？","はい。開発費と月額の保守・運用費を分けて示し、保守範囲を明記しておくとトラブルを防げます。"),
   ],
-  "related":[("エンジニアの請求書","/invoice/engineer"),("Web制作の見積書","/quote/web-production"),("見積書の書き方","/blog/quote-how-to"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("エンジニアの請求書","/invoice/engineer"),("Web制作の見積書","/quote/web-production"),("見積書の書き方","/blog/quote-how-to"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"consulting","name":"コンサルティング",
@@ -326,7 +326,7 @@ SEGMENTS = [
     ("成果が無形のコンサルはどう見積を書けばいいですか？","支援範囲や成果物（レポート・同席・レビュー回数など）を具体的に記すと、依頼範囲が明確になります。"),
     ("コンサル料に源泉徴収は関係しますか？","見積は金額提示が中心です。源泉徴収は支払(請求)段階で、個人への講演・原稿等に該当する部分がある場合に関係します。"),
   ],
-  "related":[("コンサルの請求書","/invoice/consulting"),("見積書の書き方","/blog/quote-how-to"),("見積書と請求書の違い","/blog/quote-vs-invoice"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("コンサルの請求書","/invoice/consulting"),("見積書の書き方","/blog/quote-how-to"),("見積書と請求書の違い","/blog/quote-vs-invoice"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"event","name":"イベント・催事",
@@ -349,7 +349,7 @@ SEGMENTS = [
     ("規模が未確定の部分はどう扱いますか？","「概算」と記載し、来場者数や規模が確定した後に再見積とします。"),
     ("キャンセル条件は見積に入れたほうがいいですか？","はい。開催中止・延期に備え、◯日前まで無料などの条件を添えておくとトラブルを防げます。"),
   ],
-  "related":[("見積書の書き方","/blog/quote-how-to"),("値引き・一式の書き方","/blog/quote-discount"),("取引書類の流れ","/blog/quote-document-flow"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("見積書の書き方","/blog/quote-how-to"),("値引き・一式の書き方","/blog/quote-discount"),("取引書類の流れ","/blog/quote-document-flow"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"cleaning","name":"ハウスクリーニング・清掃",
@@ -372,7 +372,7 @@ SEGMENTS = [
     ("出張費や材料費はどう扱いますか？","作業費と分けて示し、実費精算の項目は備考にその旨を記しておくと明確です。"),
     ("定期契約の期間は見積に入れるべきですか？","はい。契約期間や更新条件を備考に記しておくと、継続の相談がスムーズです。"),
   ],
-  "related":[("清掃・ハウスクリーニングの請求書","/invoice/cleaning"),("見積書の書き方","/blog/quote-how-to"),("見積書と請求書の違い","/blog/quote-vs-invoice"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("清掃・ハウスクリーニングの請求書","/invoice/cleaning"),("見積書の書き方","/blog/quote-how-to"),("見積書と請求書の違い","/blog/quote-vs-invoice"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"gaikou","name":"外構・エクステリア",
@@ -395,7 +395,7 @@ SEGMENTS = [
     ("現地状況で追加が出る場合は？","残土処分や地中障害などの可能性を備考に明記し、判明後に再見積とします。概算箇所は「概算」と記載します。"),
     ("相見積もりで比較されやすくするには？","含む・含まない範囲（残土処分・既存撤去・諸経費）を明記し、単価と数量を分けて示します。"),
   ],
-  "related":[("建設・工事の見積書","/quote/construction"),("リフォーム・内装の見積書","/quote/reform"),("見積書の書き方","/blog/quote-how-to"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("建設・工事の見積書","/quote/construction"),("リフォーム・内装の見積書","/quote/reform"),("見積書の書き方","/blog/quote-how-to"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"photographer","name":"カメラマン",
@@ -418,7 +418,7 @@ SEGMENTS = [
     ("写真の使用範囲は見積に入れるべきですか？","はい。媒体・期間・二次利用の可否を記しておくと、後の追加費用の相談がスムーズです。"),
     ("撮影料に源泉徴収は関係しますか？","見積は金額提示が中心です。源泉徴収は支払(請求)段階で、支払先が法人等の場合に差し引かれます。"),
   ],
-  "related":[("カメラマンの請求書","/invoice/photographer"),("見積書の書き方","/blog/quote-how-to"),("見積書と請求書の違い","/blog/quote-vs-invoice"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("カメラマンの請求書","/invoice/photographer"),("見積書の書き方","/blog/quote-how-to"),("見積書と請求書の違い","/blog/quote-vs-invoice"),("無料テンプレート","/tools/templates")],
  },
 ]
 

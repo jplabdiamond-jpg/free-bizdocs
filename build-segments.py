@@ -197,7 +197,7 @@ SEGMENTS = [
     ("インボイスの登録番号がなくても請求書は出せますか？","はい。免税事業者は従来どおりの請求書を発行できます。ただし取引先は原則として仕入税額控除ができないため、事前に伝えておくとトラブルを防げます。"),
     ("消費税は内税と外税どちらで書けばいいですか？","どちらでも作成できます。インボイスでは税率ごとの対象額と消費税額の記載が必要で、本ツールが税率別に自動集計します。"),
   ],
-  "related":[("請求書の書き方","/blog/invoice-how-to"),("源泉徴収の計算方法","/blog/genzei-keisan"),("エンジニアの請求書","/invoice/engineer"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("請求書の書き方","/blog/invoice-how-to"),("源泉徴収の計算方法","/blog/genzei-keisan"),("エンジニアの請求書","/invoice/engineer"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"engineer","name":"エンジニア（業務委託）",
@@ -220,7 +220,7 @@ SEGMENTS = [
     ("システム開発の委託に源泉徴収は必要ですか？","法人への業務委託は原則として源泉徴収の対象外です。個人への支払でデザイン・原稿等に該当する部分がある場合のみ対象になり得ます。"),
     ("稼働時間の内訳も載せられますか？","はい。品目を複数行に分けて、開発・会議・スポット対応などを分けて記載できます。"),
   ],
-  "related":[("システム開発の見積書","/quote/engineer"),("フリーランスの請求書","/invoice/freelance"),("スキルシート作成","/skillsheet"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("システム開発の見積書","/quote/engineer"),("フリーランスの請求書","/invoice/freelance"),("スキルシート作成","/skillsheet"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"designer","name":"デザイナー",
@@ -243,7 +243,7 @@ SEGMENTS = [
     ("修正費は分けて請求できますか？","はい。品目を分けて「修正対応費」として記載できます。条件を事前に合意しておくとトラブルを防げます。"),
     ("著作権についてはどこに書けばいいですか？","備考欄に利用範囲や著作権の帰属を記載できます。"),
   ],
-  "related":[("デザイナーの見積書","/quote/designer"),("フリーランスの請求書","/invoice/freelance"),("源泉徴収の計算方法","/blog/genzei-keisan"),("見積書の作成","/quote"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("デザイナーの見積書","/quote/designer"),("フリーランスの請求書","/invoice/freelance"),("源泉徴収の計算方法","/blog/genzei-keisan"),("見積書の作成","/quote"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"writer","name":"ライター",
@@ -266,7 +266,7 @@ SEGMENTS = [
     ("文字単価で請求できますか？","はい。合計の原稿料として入力すれば、源泉・消費税を自動計算します。内訳は備考欄に記載できます。"),
     ("取材の交通費も源泉の対象ですか？","実費の交通費は原則として源泉徴収の対象外です。原稿料と品目を分けて記載してください。"),
   ],
-  "related":[("フリーランスの請求書","/invoice/freelance"),("源泉徴収の計算方法","/blog/genzei-keisan"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("フリーランスの請求書","/invoice/freelance"),("源泉徴収の計算方法","/blog/genzei-keisan"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"construction","name":"一人親方・建設業",
@@ -289,7 +289,7 @@ SEGMENTS = [
     ("材料費と工事費は分けるべきですか？","分けて記載すると内訳が明確になり、元請け・施主の確認がスムーズです。"),
     ("現場名や工期も書けますか？","はい。備考欄に現場名・工期を記載できます。"),
   ],
-  "related":[("建設・工事の見積書","/quote/construction"),("請求書の書き方","/blog/invoice-how-to"),("見積書の作成","/quote"),("領収書の作成","/receipt"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("建設・工事の見積書","/quote/construction"),("請求書の書き方","/blog/invoice-how-to"),("見積書の作成","/quote"),("領収書の作成","/receipt"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"salon","name":"美容・サロン",
@@ -312,7 +312,7 @@ SEGMENTS = [
     ("美容サービスは軽減税率ですか？","いいえ、美容サービスや美容商材は標準税率(10%)です。軽減税率(8%)は飲食料品などが対象です。"),
     ("法人のお客様にインボイスを出せますか？","はい。登録番号を自社情報に入れておけば、インボイス対応の請求書を発行できます。"),
   ],
-  "related":[("請求書の書き方","/blog/invoice-how-to"),("領収書の作成","/receipt"),("消費税の計算方法","/blog/genzei-keisan"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("請求書の書き方","/blog/invoice-how-to"),("領収書の作成","/receipt"),("消費税の計算方法","/blog/genzei-keisan"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"delivery-driver","name":"軽貨物・運送",
@@ -335,7 +335,7 @@ SEGMENTS = [
     ("月極の配送はどう請求しますか？","「配送業務（◯月分）」として稼働日数を明記し、一式で記載するのが一般的です。"),
     ("軽貨物でもインボイス番号は必要ですか？","適格請求書発行事業者なら記載します。委託元の仕入税額控除に関わるため、事前に確認しておくと安心です。"),
   ],
-  "related":[("請求書の書き方","/blog/invoice-how-to"),("領収書の作成","/receipt"),("見積書の作成","/quote"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("請求書の書き方","/blog/invoice-how-to"),("領収書の作成","/receipt"),("見積書の作成","/quote"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"consulting","name":"コンサルタント",
@@ -358,7 +358,7 @@ SEGMENTS = [
     ("コンサル料に源泉徴収は必要ですか？","個人への支払で講演・原稿等に該当する部分は対象になり得ます。法人は原則対象外です。取引内容に応じて記載してください。"),
     ("顧問料とスポットを1枚にまとめられますか？","はい。品目を分けて1枚の請求書にまとめられ、消費税は自動計算されます。"),
   ],
-  "related":[("コンサルティングの見積書","/quote/consulting"),("フリーランスの請求書","/invoice/freelance"),("源泉徴収の計算方法","/blog/genzei-keisan"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("コンサルティングの見積書","/quote/consulting"),("フリーランスの請求書","/invoice/freelance"),("源泉徴収の計算方法","/blog/genzei-keisan"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"photographer","name":"カメラマン",
@@ -381,7 +381,7 @@ SEGMENTS = [
     ("出張の交通費はどう載せますか？","撮影料とは別項目にし、実費を記載します。立替の交通費は消費税の扱いに注意し、備考に立替である旨を残すと明確です。"),
     ("データ納品のみでも請求書を作れますか？","はい。撮影料・レタッチ費・データ納品費などを品目ごとに分けて1枚にまとめられます。"),
   ],
-  "related":[("カメラマンの見積書","/quote/photographer"),("フリーランスの請求書","/invoice/freelance"),("源泉徴収の計算方法","/blog/genzei-keisan"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("カメラマンの見積書","/quote/photographer"),("フリーランスの請求書","/invoice/freelance"),("源泉徴収の計算方法","/blog/genzei-keisan"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"illustrator","name":"イラストレーター",
@@ -404,7 +404,7 @@ SEGMENTS = [
     ("カット単価で複数点をまとめて請求できますか？","はい。品目に点数×単価で記載でき、消費税と源泉徴収は自動で計算されます。"),
     ("二次利用料はどう分けますか？","制作費とは別項目にして、利用範囲を備考に明記すると分かりやすくなります。"),
   ],
-  "related":[("デザイナーの請求書","/invoice/designer"),("源泉徴収とは","/blog/genzei-towa"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("デザイナーの請求書","/invoice/designer"),("源泉徴収とは","/blog/genzei-towa"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"video-editor","name":"動画編集者",
@@ -427,7 +427,7 @@ SEGMENTS = [
     ("編集費に源泉徴収は必要ですか？","個人への支払で映像制作等に該当する部分は対象になり得ます。取引内容に応じて記載してください。"),
     ("月額契約の請求はどう書きますか？","「編集費（◯月分）」として月を明記し、本数や稼働を内訳に記載します。"),
   ],
-  "related":[("フリーランスの請求書","/invoice/freelance"),("源泉徴収の対象","/blog/genzei-taishou"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("フリーランスの請求書","/invoice/freelance"),("源泉徴収の対象","/blog/genzei-taishou"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"translator","name":"翻訳者",
@@ -450,7 +450,7 @@ SEGMENTS = [
     ("翻訳料に源泉徴収は必要ですか？","個人への支払で原稿・翻訳等に該当する部分は対象になり得ます。対象なら税額（10.21%）を記載して差引後の金額を請求します。"),
     ("通訳の稼働も同じ請求書に載せられますか？","はい。翻訳と通訳（時間単価）を品目で分けて記載できます。"),
   ],
-  "related":[("フリーランスの請求書","/invoice/freelance"),("源泉徴収とは","/blog/genzei-towa"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("フリーランスの請求書","/invoice/freelance"),("源泉徴収とは","/blog/genzei-towa"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"instructor","name":"講師・セミナー講師",
@@ -473,7 +473,7 @@ SEGMENTS = [
     ("交通費は講演料と分けるべきですか？","はい。別項目にして実費を記載します。立替の交通費は備考に立替である旨を残すと明確です。"),
     ("複数回の講座をまとめて請求できますか？","はい。回ごとに品目を分けて1枚の請求書にまとめられます。"),
   ],
-  "related":[("フリーランスの請求書","/invoice/freelance"),("源泉徴収の計算方法","/blog/genzei-keisan"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("フリーランスの請求書","/invoice/freelance"),("源泉徴収の計算方法","/blog/genzei-keisan"),("請求書の書き方","/blog/invoice-how-to"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"cleaning","name":"ハウスクリーニング・清掃",
@@ -496,7 +496,7 @@ SEGMENTS = [
     ("清掃業に源泉徴収は必要ですか？","清掃などの役務提供は原則として源泉徴収の対象外です。通常は記載不要です。"),
     ("複数現場をまとめて請求できますか？","はい。現場ごとに品目を分けて1枚の請求書にまとめられ、消費税は自動計算されます。"),
   ],
-  "related":[("ハウスクリーニングの見積書","/quote/cleaning"),("業種別の請求書一覧","/invoice/industries"),("請求書の書き方","/blog/invoice-how-to"),("インボイス制度とは","/blog/invoice-system-basics"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("ハウスクリーニングの見積書","/quote/cleaning"),("業種別の請求書一覧","/invoice/industries"),("請求書の書き方","/blog/invoice-how-to"),("インボイス制度とは","/blog/invoice-system-basics"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"tutor","name":"家庭教師・個人塾",
@@ -519,7 +519,7 @@ SEGMENTS = [
     ("家庭教師に源泉徴収は必要ですか？","学習指導の役務は原則として源泉徴収の対象外です。通常は記載不要です。"),
     ("兄弟・複数名の指導をまとめられますか？","はい。生徒ごとに品目を分けて1枚にまとめられます。"),
   ],
-  "related":[("業種別の請求書一覧","/invoice/industries"),("請求書の書き方","/blog/invoice-how-to"),("領収書の書き方","/blog/receipt-how-to"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("業種別の請求書一覧","/invoice/industries"),("請求書の書き方","/blog/invoice-how-to"),("領収書の書き方","/blog/receipt-how-to"),("無料テンプレート","/tools/templates")],
  },
  {
   "slug":"handmade","name":"ハンドメイド作家・物販",
@@ -542,7 +542,7 @@ SEGMENTS = [
     ("物販に源泉徴収は必要ですか？","商品の販売は源泉徴収の対象外です。通常は記載不要です。"),
     ("委託販売の手数料はどう表しますか？","売上から差し引く手数料を別記して、差引後の支払額が分かるようにします。"),
   ],
-  "related":[("業種別の請求書一覧","/invoice/industries"),("請求書の書き方","/blog/invoice-how-to"),("インボイス制度とは","/blog/invoice-system-basics"),("無料テンプレート","https://calc.free-bizdocs.com/templates/")],
+  "related":[("業種別の請求書一覧","/invoice/industries"),("請求書の書き方","/blog/invoice-how-to"),("インボイス制度とは","/blog/invoice-system-basics"),("無料テンプレート","/tools/templates")],
  },
 ]
 
