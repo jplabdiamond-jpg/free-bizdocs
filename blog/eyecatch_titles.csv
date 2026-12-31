@@ -136,7 +136,7 @@ priority,category,title,slug,tool_page,status
 135,請求書,請求書で値引きを表示する書き方｜割引・端数調整の記載例,invoice-discount,/invoice,済
 163,PDF・ファイル,PDFをアップロードせずに結合・分割する方法｜社外秘の書類を外部に出さない,pdf-no-upload,/tools/pdf-merge,済
 164,PDF・ファイル,CSVをExcelで開くと文字化けする原因と直し方｜UTF-8とShift_JIS,csv-mojibake,/tools/csv-excel,済
-159,電子印鑑,PDFに電子印鑑を押す方法｜無料でできる手順,inkan-pdf-stamp,/tools/pdf-stamp,未
+159,電子印鑑,PDFに電子印鑑を押す方法｜無料でできる手順,inkan-pdf-stamp,/tools/pdf-stamp,済
 136,送付状,請求書の送付状の書き方｜そのまま使える例文テンプレ,soufu-invoice,/soufu,未
 137,送付状,見積書の送付状の書き方｜そのまま使える例文テンプレ,soufu-quote,/soufu,未
 138,送付状,送付状をメールで送る場合の書き方｜添え状との使い分け,soufu-email,/soufu,未
